@@ -8,7 +8,10 @@ export default defineConfig({
     // Em desenvolvimento, o Vite repassa /api/* para o Django local.
     // Assim o navegador vê um domínio só, igual em produção na Vercel.
     proxy: {
-      '/api': 'http://127.0.0.1:8000',
+      // changeOrigin: false mantém o Host original (localhost:5173). Assim o
+      // Django vê a mesma origem do navegador e a conferência de CSRF passa,
+      // como acontece em produção, onde front e API ficam no mesmo domínio.
+      '/api': { target: 'http://127.0.0.1:8000', changeOrigin: false },
     },
   },
 })

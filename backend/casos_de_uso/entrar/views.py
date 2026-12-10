@@ -8,11 +8,9 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
+from nucleo.usuario import dados_do_usuario
+
 from .serializers import CredenciaisSerializer
-
-
-def dados_do_usuario(usuario):
-    return {"usuario": usuario.get_username()}
 
 
 @api_view(["GET"])
@@ -47,7 +45,7 @@ class SessaoView(APIView):
     def get(self, request):
         if not request.user.is_authenticated:
             return Response({"autenticado": False})
-        return Response({"autenticado": True, **dados_do_usuario(request.user)})
+        return Response({"autenticado": True, "usuario": dados_do_usuario(request.user)})
 
     def post(self, request):
         credenciais = CredenciaisSerializer(data=request.data)
@@ -55,18 +53,19 @@ class SessaoView(APIView):
 
         usuario = authenticate(
             request,
-            username=credenciais.validated_data["usuario"],
+            # No cadastro, o e-mail também vira o nome de usuário do Django.
+            username=credenciais.validated_data["email"],
             password=credenciais.validated_data["senha"],
         )
         if usuario is None:
             # A mensagem não diz se o erro foi no usuário ou na senha.
             return Response(
-                {"detalhe": "Usuário ou senha incorretos."},
+                {"detalhe": "E-mail ou senha incorretos."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
         login(request, usuario)
-        return Response({"autenticado": True, **dados_do_usuario(usuario)})
+        return Response({"autenticado": True, "usuario": dados_do_usuario(usuario)})
 
     def delete(self, request):
         logout(request)

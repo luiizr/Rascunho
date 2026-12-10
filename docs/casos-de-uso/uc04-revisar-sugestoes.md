@@ -33,4 +33,19 @@ Alta. Sempre depois do UC03.
 
 ## Na API
 
-Pasta `backend/casos_de_uso/revisar_sugestoes/`. Rotas a definir na implementação.
+Pasta `backend/casos_de_uso/revisar_sugestoes/`.
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/api/sugestoes/` | Lista as sugestões e perguntas pendentes, com o texto da ideia |
+| POST | `/api/sugestoes/<id>/aceitar/` | Aceita, com ou sem edições, e cria o item (2, 2a, 1a2) |
+| POST | `/api/sugestoes/<id>/recusar/` | Devolve a ideia para a captura (2b) |
+| POST | `/api/sugestoes/<id>/responder/` | Guarda a resposta e devolve a ideia para o assistente (1a1) |
+| DELETE | `/api/ideias/<id>/` | Descarta a ideia, a mesma rota do UC02 (2c) |
+
+O que cada tipo vira ao ser aceito:
+
+- **Tarefa:** uma tarefa com a próxima ação como título.
+- **Projeto:** um projeto com o texto da ideia como título; a próxima ação vira a primeira tarefa, com o período sugerido, e as etapas viram tarefas sem data.
+- **Hábito:** um hábito com a próxima ação como título. A frequência é definida no UC07.
+- **Algum dia:** a própria ideia vai para o banco de ideias (UC09).

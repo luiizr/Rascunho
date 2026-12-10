@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     "rest_framework",
     "nucleo",
+    "dominio",
 ]
 
 MIDDLEWARE = [
@@ -130,10 +131,14 @@ REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
         "rest_framework.permissions.IsAuthenticated",
     ],
-    # Limite de tentativas de login (UC01). O contador fica no cache em
-    # memória, então na Vercel ele vale por instância, não no total.
+    # Limites de tentativas de login (UC01) e de cadastros (UC13). O
+    # contador fica no cache em memória, então na Vercel ele vale por
+    # instância, não no total.
     "DEFAULT_THROTTLE_RATES": {
         "entrar": "10/min",
+        "criar_conta": "5/hour",
+        # Cada pedido para organizar gasta cota gratuita do Groq (UC03).
+        "organizar": "20/hour",
     },
 }
 
@@ -149,3 +154,11 @@ USE_TZ = True
 # serve os arquivos (usados pelo painel /admin) pela CDN.
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# ---------------------------------------------------------------------------
+# Assistente (UC03). Veja nucleo/assistente.py.
+# ---------------------------------------------------------------------------
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
+GROQ_MODELO = os.environ.get("GROQ_MODELO", "openai/gpt-oss-120b")
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
+GEMINI_MODELO = os.environ.get("GEMINI_MODELO", "")

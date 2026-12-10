@@ -4,7 +4,7 @@
 |---|---|
 | **Projeto** | Rascunho |
 | **Documento** | Declaração de escopo |
-| **Versão** | 0.3 |
+| **Versão** | 0.4 |
 | **Data** | Dezembro de 2026 |
 | **Situação** | Em definição |
 
@@ -115,7 +115,7 @@ Numa segunda fase, o Rascunho ganha uma **área de estudos**: qualquer tarefa, p
 | Papel | Quem |
 |---|---|
 | Dono do produto e desenvolvedor | Autor do repositório |
-| Usuário | Uma pessoa só: o próprio dono da conta |
+| Usuário | Qualquer pessoa que crie uma conta no próprio app. Cada um vê só os próprios dados |
 | Serviços externos | Vercel, Neon, Groq, Google (Gemini), cron-job.org |
 
 ## 6. Requisitos
@@ -126,7 +126,8 @@ Cada requisito vira um caso de uso, descrito em [casos-de-uso](casos-de-uso/READ
 
 | Código | Requisito | Caso de uso |
 |---|---|---|
-| RF01 | Entrar uma vez e continuar logado por 30 dias, renovados a cada acesso | UC01 |
+| RF01 | Entrar com e-mail e senha e continuar logado por 30 dias, renovados a cada acesso | UC01 |
+| RF13 | Criar uma conta pelo próprio app, com nome, e-mail e senha | UC13 |
 | RF02 | Registrar uma ideia digitando um texto e enviando | UC02 |
 | RF03 | Pedir ao assistente uma sugestão de organização para as ideias pendentes | UC03 |
 | RF04 | Aceitar, editar ou recusar cada sugestão e responder às perguntas do assistente | UC04 |
@@ -164,8 +165,8 @@ Cada requisito vira um caso de uso, descrito em [casos-de-uso](casos-de-uso/READ
 
 ## 8. Fora do escopo
 
-- Vários usuários e colaboração (o plano gratuito da Vercel é para uso pessoal [26]).
-- Cadastro aberto ao público; a conta é criada pelo painel administrativo.
+- Colaboração: compartilhar listas ou ideias entre contas.
+- Recuperação de senha por e-mail; fica para depois que o app tiver um serviço de envio de e-mails.
 - App nativo; o site instalado no celular basta.
 - Integração com calendário e e-mail.
 - Assistente decidindo sozinho, sem confirmação.
@@ -181,7 +182,7 @@ Cada requisito vira um caso de uso, descrito em [casos-de-uso](casos-de-uso/READ
 ## 10. Restrições
 
 - **Custo zero.** Só serviços com plano gratuito.
-- **Vercel Hobby:** só para uso pessoal e não comercial [26]; o agendador roda uma vez por dia [N6].
+- **Vercel Hobby:** só para uso pessoal e não comercial [26]; o agendador roda uma vez por dia [N6]. A Vercel é a hospedagem **provisória**: o plano é migrar para outro serviço mais adiante, por isso o código não deve depender de recursos exclusivos dela.
 - **Neon Free:** 1 GB de armazenamento e 100 horas de computação por mês por projeto, e o banco desliga após 5 minutos sem uso [27].
 - **Cotas dos modelos de linguagem** (veja a seção 15.2), que mudaram várias vezes em 2026.
 - **Stack definida:** React + Vite no front, Django + DRF na API.
@@ -195,6 +196,8 @@ Cada requisito vira um caso de uso, descrito em [casos-de-uso](casos-de-uso/READ
 | Primeira requisição lenta com o banco desligado | Demora ao abrir o app | Verificação de conexão no Django [A9]; captura guarda o texto na tela até a API responder |
 | Notificações em excesso | Mais distração, efeito oposto ao do app [N3] | Poucas, todas opcionais, com horário de silêncio |
 | No plano gratuito do Gemini, o conteúdo enviado pode ser usado pelo Google [20] | Exposição das ideias | Gemini apenas como reserva; aviso nas configurações |
+| Cadastro aberto na Vercel Hobby, que é para uso pessoal [26] | Uso fora das regras do plano | Hospedagem provisória; migrar antes de abrir o app para outras pessoas |
+| Cadastros automáticos ou em massa | Contas falsas ocupando o banco gratuito | Limite de cadastros por minuto na API |
 
 ## 12. Critérios de aceitação
 
@@ -213,7 +216,7 @@ Sem datas definidas; a ordem é esta:
 
 1. Estrutura inicial: API e front conversando localmente. **Concluído.**
 2. Escopo, casos de uso e protótipos das telas aprovados.
-3. Login e captura de ideias (UC01 e UC02).
+3. Cadastro, login e captura de ideias (UC13, UC01 e UC02).
 4. Assistente e revisão de sugestões (UC03 e UC04).
 5. Hoje, semana, hábitos, foco e banco de ideias (UC05 a UC09).
 6. Notificações (UC10 e UC11).

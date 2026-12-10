@@ -29,7 +29,8 @@ O escopo de todos os casos é o mesmo: o Rascunho inteiro (app e API) visto de f
 
 | Ator | Quem é |
 |---|---|
-| **Usuário** | A pessoa dona da conta. O app tem um usuário só. |
+| **Usuário** | Quem tem uma conta no app. Cada usuário vê só os próprios dados. |
+| **Visitante** | Quem ainda não tem conta ou não entrou. |
 | **Assistente** | O modelo de linguagem (Groq, com Gemini como reserva). Só sugere. |
 | **Agendador** | O cron da Vercel e o cron-job.org, que chamam a API em horários marcados. |
 | **Serviço de push** | O serviço do navegador que entrega as notificações (Web Push). |
@@ -39,9 +40,10 @@ O escopo de todos os casos é o mesmo: o Rascunho inteiro (app e API) visto de f
 | Código | Caso de uso | Nível | Prioridade | Pasta na API | Situação |
 |---|---|---|---|---|---|
 | [UC01](uc01-entrar.md) | Entrar no app | Subfunção | Alta | `casos_de_uso/entrar/` | Implementado |
-| [UC02](uc02-capturar-ideia.md) | Capturar uma ideia | Tarefa principal | Alta | `casos_de_uso/capturar_ideia/` | Planejado |
-| [UC03](uc03-organizar-ideias.md) | Organizar ideias com o assistente | Tarefa principal | Alta | `casos_de_uso/organizar_ideias/` | Planejado |
-| [UC04](uc04-revisar-sugestoes.md) | Revisar as sugestões | Tarefa principal | Alta | `casos_de_uso/revisar_sugestoes/` | Planejado |
+| [UC13](uc13-criar-conta.md) | Criar uma conta | Subfunção | Alta | `casos_de_uso/criar_conta/` | Implementado |
+| [UC02](uc02-capturar-ideia.md) | Capturar uma ideia | Tarefa principal | Alta | `casos_de_uso/capturar_ideia/` | Implementado |
+| [UC03](uc03-organizar-ideias.md) | Organizar ideias com o assistente | Tarefa principal | Alta | `casos_de_uso/organizar_ideias/` | Implementado |
+| [UC04](uc04-revisar-sugestoes.md) | Revisar as sugestões | Tarefa principal | Alta | `casos_de_uso/revisar_sugestoes/` | Implementado |
 | [UC05](uc05-tarefas-do-dia.md) | Cumprir as tarefas do dia | Tarefa principal | Alta | `casos_de_uso/tarefas_do_dia/` | Planejado |
 | [UC06](uc06-revisao-semanal.md) | Planejar e revisar a semana | Tarefa principal | Média | `casos_de_uso/revisao_semanal/` | Planejado |
 | [UC07](uc07-habitos.md) | Acompanhar hábitos | Tarefa principal | Média | `casos_de_uso/habitos/` | Planejado |

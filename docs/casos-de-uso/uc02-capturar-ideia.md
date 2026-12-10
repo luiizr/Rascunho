@@ -41,4 +41,12 @@ Alta. É o caso mais frequente: várias vezes por dia.
 
 ## Na API
 
-Pasta `backend/casos_de_uso/capturar_ideia/`. Rotas a definir na implementação.
+Pasta `backend/casos_de_uso/capturar_ideia/`. O modelo `Ideia` fica em `backend/dominio/`, porque outros casos de uso (UC03, UC04, UC09) também trabalham com ele.
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | `/api/ideias/` | Lista as 50 ideias mais recentes ainda não organizadas do usuário |
+| POST | `/api/ideias/` | Guarda uma ideia nova |
+| DELETE | `/api/ideias/<id>/` | Apaga uma ideia do próprio usuário |
+
+Todas exigem sessão aberta (UC01). Uma ideia de outra pessoa responde como se não existisse (404).

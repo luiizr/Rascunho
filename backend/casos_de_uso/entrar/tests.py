@@ -14,16 +14,21 @@ class CsrfTests(TestCase):
 class SessaoTests(TestCase):
     def setUp(self):
         cache.clear()  # zera o limite de tentativas entre um teste e outro
-        get_user_model().objects.create_user(username="ana", password="senha-de-teste-123")
+        get_user_model().objects.create_user(
+            username="ana@exemplo.com",
+            email="ana@exemplo.com",
+            first_name="Ana",
+            password="senha-de-teste-123",
+        )
         # Este cliente confere o CSRF, como o navegador de verdade.
         self.navegador = Client(enforce_csrf_checks=True)
         self.navegador.get("/api/sessao/csrf/")
         self.token = self.navegador.cookies["csrftoken"].value
 
-    def entrar(self, usuario="ana", senha="senha-de-teste-123", token=None):
+    def entrar(self, email="ana@exemplo.com", senha="senha-de-teste-123", token=None):
         return self.navegador.post(
             "/api/sessao/",
-            {"usuario": usuario, "senha": senha},
+            {"email": email, "senha": senha},
             content_type="application/json",
             headers={"X-CSRFToken": token or self.token},
         )
@@ -37,14 +42,22 @@ class SessaoTests(TestCase):
         resposta = self.entrar()
 
         self.assertEqual(resposta.status_code, 200)
-        self.assertEqual(resposta.json(), {"autenticado": True, "usuario": "ana"})
+        self.assertEqual(
+            resposta.json(),
+            {"autenticado": True, "usuario": {"nome": "Ana", "email": "ana@exemplo.com"}},
+        )
         self.assertEqual(self.navegador.get("/api/sessao/").json()["autenticado"], True)
+
+    def test_aceita_email_com_letras_maiusculas(self):
+        resposta = self.entrar(email="Ana@Exemplo.com")
+
+        self.assertEqual(resposta.status_code, 200)
 
     def test_recusa_senha_errada_sem_dizer_qual_campo_errou(self):
         resposta = self.entrar(senha="errada")
 
         self.assertEqual(resposta.status_code, 400)
-        self.assertEqual(resposta.json(), {"detalhe": "Usuário ou senha incorretos."})
+        self.assertEqual(resposta.json(), {"detalhe": "E-mail ou senha incorretos."})
 
     def test_recusa_pedido_sem_token_csrf(self):
         resposta = self.entrar(token="token-invalido")

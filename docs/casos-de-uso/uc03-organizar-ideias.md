@@ -32,9 +32,16 @@ Alta. Algumas vezes por dia, sob demanda.
 
 ## Questões em aberto
 
-- Quantas ideias mandar por pedido, para caber nas cotas gratuitas.
-- Se a busca por ideias parecidas (pgvector) entra na primeira versão.
+- **Decidido:** até 10 ideias por pedido, as mais antigas primeiro. O plano gratuito do Groq limita os tokens por minuto (referência 17 do [escopo](../escopo.md#referências)), e cada ideia pode ter até 1.000 caracteres. O número é uma escolha prudente, ainda sem medição real de consumo.
+- **Decidido:** a busca por ideias parecidas (pgvector) fica fora da primeira versão; o passo 2 envia só as ideias pendentes.
+- O nome exato do modelo Flash-Lite do Gemini não aparece nas páginas de documentação consultadas; ele fica na variável `GEMINI_MODELO` e precisa ser conferido no AI Studio.
 
 ## Na API
 
-Pasta `backend/casos_de_uso/organizar_ideias/`. Rotas a definir na implementação.
+Pasta `backend/casos_de_uso/organizar_ideias/`. A conversa com o Groq e o Gemini fica em `backend/nucleo/assistente.py`, cada um pelo SDK oficial e com o formato de resposta fixo (JSON Schema). No Groq, o modo estrito exige todos os campos em `required` e `additionalProperties: false` (referência R7 do escopo).
+
+| Método | Rota | O que faz |
+|---|---|---|
+| POST | `/api/organizacoes/` | Manda até 10 ideias pendentes para o assistente e guarda uma sugestão ou pergunta para cada uma. Responde 503 se nenhum serviço responder |
+
+Limite de 20 pedidos por hora por usuário, para poupar a cota gratuita.
