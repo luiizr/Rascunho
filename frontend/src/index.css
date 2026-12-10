@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+/* Componentes do Konsta UI (tema Material). */
+@import 'konsta/react/theme.css';
+/* Fonte servida pelo próprio app, sem depender do Google Fonts. */
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+
+/*
+ * Cores do Rascunho (veja docs/design.md).
+ *
+ * O Konsta gera os papéis principais do Material 3 (primary, secondary,
+ * surface, outline...) a partir de --color-brand-primary. Os papéis que
+ * ele não expõe (tertiary, error e as cores por tipo de item) foram
+ * gerados com a mesma cor semente e entram aqui como cores extras.
+ */
+@theme {
+  --color-brand-primary: #6b5fd3;
+
+  --color-rascunho-tertiary-container: #ffd8e8;
+  --color-rascunho-on-tertiary-container: #613b4e;
+  --color-rascunho-error-container: #ffdad6;
+  --color-rascunho-on-error-container: #93000a;
+
+  --color-tipo-tarefa: #dee0ff;
+  --color-tipo-on-tarefa: #00115a;
+  --color-tipo-habito: #64fcbf;
+  --color-tipo-on-habito: #002114;
+  --color-tipo-algum-dia: #ffdcc5;
+  --color-tipo-on-algum-dia: #301400;
+}
+
+body {
+  margin: 0;
+}

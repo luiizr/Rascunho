@@ -1,0 +1,66 @@
+# =========================================================
+# Segredos e variáveis de ambiente
+# Nunca versionar: chaves do Groq, Gemini, Neon, VAPID etc.
+# Os arquivos .env.example (sem valores reais) continuam versionados.
+# =========================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# =========================================================
+# Python / Django (backend/)
+# =========================================================
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Banco local de desenvolvimento e arquivos gerados pelo Django
+db.sqlite3
+db.sqlite3-journal
+backend/staticfiles/
+backend/media/
+
+# =========================================================
+# Node / React + Vite (frontend/)
+# =========================================================
+node_modules/
+dist/
+dist-ssr/
+*.local
+.eslintcache
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================================================
+# Vercel (pasta criada pelo CLI ao vincular o projeto)
+# =========================================================
+.vercel/
+
+# =========================================================
+# Sistema operacional e editores
+# =========================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+.vscode/*
+!.vscode/extensions.json
