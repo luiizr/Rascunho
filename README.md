@@ -55,6 +55,15 @@ python manage.py migrate
 python manage.py runserver
 ```
 
+O `.env` aponta para um PostgreSQL instalado no computador. Para criar o usuário e o banco (os comandos pedem a senha do usuário `postgres`):
+
+```bash
+createuser -U postgres --createdb --pwprompt rascunho
+createdb -U postgres -O rascunho rascunho
+```
+
+Depois, troque `senha-local` no `.env` pela senha escolhida. A permissão `--createdb` é necessária porque o Django cria um banco separado para os testes.
+
 A API sobe em `http://127.0.0.1:8000`. Teste com `http://127.0.0.1:8000/api/saude/`.
 
 ### Front-end
@@ -86,8 +95,16 @@ São dois projetos ligados a este mesmo repositório:
 
 | Projeto | Root Directory | Observação |
 |---|---|---|
-| API | `backend` | Cadastre as variáveis do `.env.example` no painel |
+| API | `backend` | Cadastre as variáveis do `.env.example` no painel, com a URL "pooled" do Neon em `DATABASE_URL` |
 | Front-end | `frontend` | Ajuste o endereço da API em `frontend/vercel.json` |
+
+A Vercel não roda as migrations. Para aplicar no Neon a partir do computador, com `DATABASE_URL_PRODUCAO` preenchida no `.env`:
+
+```bash
+cd backend
+USAR_BANCO_DE_PRODUCAO=1 python manage.py migrate
+# PowerShell: $env:USAR_BANCO_DE_PRODUCAO="1"; python manage.py migrate
+```
 
 ## Licença
 

@@ -97,11 +97,22 @@ TEMPLATES = [
 # ---------------------------------------------------------------------------
 # Banco de dados
 # ---------------------------------------------------------------------------
-# Sem DATABASE_URL, usa SQLite local. Com ela, usa o Postgres do Neon.
+# Duas URLs, uma por ambiente:
+# - DATABASE_URL: no computador, o Postgres local; na Vercel, a URL
+#   "pooled" do Neon, cadastrada no painel do projeto.
+# - DATABASE_URL_PRODUCAO: só no .env local, com a conexão direta do
+#   Neon. É usada quando USAR_BANCO_DE_PRODUCAO=1, por exemplo para rodar
+#   as migrations em produção a partir deste computador.
+# Sem nenhuma das duas, usa um SQLite local.
+USAR_BANCO_DE_PRODUCAO = os.environ.get("USAR_BANCO_DE_PRODUCAO", "0") == "1"
+if USAR_BANCO_DE_PRODUCAO and not os.environ.get("DATABASE_URL_PRODUCAO"):
+    raise RuntimeError("USAR_BANCO_DE_PRODUCAO=1 exige a variável DATABASE_URL_PRODUCAO.")
+
 # conn_health_checks evita reaproveitar uma conexão que o Neon fechou
 # ao desligar o banco por inatividade.
 DATABASES = {
     "default": dj_database_url.config(
+        env="DATABASE_URL_PRODUCAO" if USAR_BANCO_DE_PRODUCAO else "DATABASE_URL",
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=60,
         conn_health_checks=True,
