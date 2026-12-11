@@ -44,7 +44,7 @@ O escopo de todos os casos é o mesmo: o Rascunho inteiro (app e API) visto de f
 | [UC02](uc02-capturar-ideia.md) | Capturar uma ideia | Tarefa principal | Alta | `casos_de_uso/capturar_ideia/` | Implementado |
 | [UC03](uc03-organizar-ideias.md) | Organizar ideias com o assistente | Tarefa principal | Alta | `casos_de_uso/organizar_ideias/` | Implementado |
 | [UC04](uc04-revisar-sugestoes.md) | Revisar as sugestões | Tarefa principal | Alta | `casos_de_uso/revisar_sugestoes/` | Implementado |
-| [UC05](uc05-tarefas-do-dia.md) | Cumprir as tarefas do dia | Tarefa principal | Alta | `casos_de_uso/tarefas_do_dia/` | Planejado |
+| [UC05](uc05-tarefas-do-dia.md) | Cumprir as tarefas do dia | Tarefa principal | Alta | `casos_de_uso/tarefas_do_dia/` | Implementado (sem modo foco) |
 | [UC06](uc06-revisao-semanal.md) | Planejar e revisar a semana | Tarefa principal | Média | `casos_de_uso/revisao_semanal/` | Planejado |
 | [UC07](uc07-habitos.md) | Acompanhar hábitos | Tarefa principal | Média | `casos_de_uso/habitos/` | Planejado |
 | [UC08](uc08-modo-foco.md) | Focar em uma tarefa | Tarefa principal | Média | `casos_de_uso/modo_foco/` | Planejado |

@@ -162,17 +162,19 @@ Do Konsta UI continuam a folha que sobe de baixo (editor de sugestão), o menu d
 | Captura | Cartão de captura com "Salvar", cartão de sugestões pendentes, lista de ideias em cartões, botão "Organizar com o assistente" fixo acima das abas |
 | Revisar | Contador "x de N" e barra de progresso, "Você anotou", cartão da sugestão com chip do tipo, ações Aceitar, Editar, "Não, obrigado" e Descartar; cartão "Preciso de você" com campo de resposta |
 | Editar sugestão | Folha com o tipo em quatro botões, campos lado a lado para importância, urgência, quando e minutos |
+| Hoje | Data do dia, filtros em chips com a quantidade pendente, cartão de progresso (só no filtro Hoje), tarefas com caixa de marcar, motivo, projeto, prioridade e duração, botão para mudar o período, e as concluídas hoje separadas embaixo |
 
 ## 8. Navegação
 
-A barra inferior tem quatro destinos:
+A barra inferior tem três destinos:
 
 | Aba | Ícone | O que reúne |
 |---|---|---|
 | Capturar | `edit_note` | Caixa de ideias e ideias recentes (UC02) |
-| Hoje | `today` | Tarefas e hábitos do dia (UC05, UC07) |
-| Semana | `date_range` | Plano e revisão da semana (UC06) |
+| Hoje | `today` | Tarefas de todos os períodos, separadas por filtros (Hoje, Esta semana, Próxima semana, Sem data, Hábitos), e o acesso à revisão semanal (UC05, UC06, UC07) |
 | Caderno | `menu_book` | Ideias "para algum dia" (UC09) e anotações de estudo (UC12), separadas por chips de filtro |
+
+Em 11/12/2026, a aba Semana saiu e virou um filtro dentro de Hoje, por decisão do autor. Ver a semana é só filtrar; a revisão semanal (UC06) é um momento à parte, de olhar o que ficou para trás e replanejar, por isso entra como um botão na aba Hoje, e não como filtro.
 
 Ideias e anotações dividem a mesma aba porque as duas são coisas guardadas para consultar depois, e não tarefas do dia. Essa é uma escolha de design.
 

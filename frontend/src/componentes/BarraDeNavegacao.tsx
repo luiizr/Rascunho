@@ -1,19 +1,27 @@
 import { Icone, type NomeDoIcone } from './Icone'
 
 /**
- * Barra inferior com os quatro destinos do app (docs/design.md, seção 8).
- * Por enquanto só a captura existe; as outras abas chegam com UC05, UC06,
- * UC09 e UC12 e, até lá, aparecem desativadas.
+ * Barra inferior com os destinos do app (docs/design.md, seção 8).
+ *
+ * "Hoje" reúne as tarefas de todos os períodos, separadas por filtros, e
+ * leva à revisão semanal. O Caderno chega com o UC09 e o UC12 e, até lá,
+ * aparece desativado.
  */
 
-const ABAS: { nome: string; icone: NomeDoIcone; iconeAtivo: NomeDoIcone; pronta: boolean }[] = [
+export type Aba = 'Capturar' | 'Hoje' | 'Caderno'
+
+const ABAS: { nome: Aba; icone: NomeDoIcone; iconeAtivo: NomeDoIcone; pronta: boolean }[] = [
   { nome: 'Capturar', icone: 'edit_note', iconeAtivo: 'edit_note-fill', pronta: true },
-  { nome: 'Hoje', icone: 'today', iconeAtivo: 'today', pronta: false },
-  { nome: 'Semana', icone: 'date_range', iconeAtivo: 'date_range', pronta: false },
+  { nome: 'Hoje', icone: 'today', iconeAtivo: 'today', pronta: true },
   { nome: 'Caderno', icone: 'menu_book', iconeAtivo: 'menu_book', pronta: false },
 ]
 
-export function BarraDeNavegacao({ ativa }: { ativa: string }) {
+type Props = {
+  ativa: Aba
+  aoNavegar: (aba: Aba) => void
+}
+
+export function BarraDeNavegacao({ ativa, aoNavegar }: Props) {
   return (
     <nav
       aria-label="Navegação principal"
@@ -29,8 +37,11 @@ export function BarraDeNavegacao({ ativa }: { ativa: string }) {
                 disabled={!aba.pronta}
                 aria-current={ehAtiva ? 'page' : undefined}
                 title={aba.pronta ? undefined : 'Em breve'}
-                className={`flex min-h-12 min-w-16 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
-                  ehAtiva ? 'bg-primaria-suave text-primaria-forte' : 'text-texto-suave disabled:opacity-60'
+                onClick={() => !ehAtiva && aoNavegar(aba.nome)}
+                className={`flex min-h-12 min-w-20 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  ehAtiva
+                    ? 'bg-primaria-suave text-primaria-forte'
+                    : 'text-texto-suave hover:bg-recuo disabled:opacity-60 disabled:hover:bg-transparent'
                 }`}
               >
                 <Icone nome={ehAtiva ? aba.iconeAtivo : aba.icone} className="h-[22px] w-[22px]" />

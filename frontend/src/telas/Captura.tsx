@@ -6,7 +6,7 @@ import type { Usuario } from '../api/sessao'
 import { listarSugestoes, organizarIdeias } from '../api/sugestoes'
 import ilustracao from '../assets/mente-organizando.webp'
 import { AguardandoAssistente } from '../componentes/AguardandoAssistente'
-import { BarraDeNavegacao } from '../componentes/BarraDeNavegacao'
+import { BarraDeNavegacao, type Aba } from '../componentes/BarraDeNavegacao'
 import { Icone } from '../componentes/Icone'
 
 /** UC02 – Capturar uma ideia (docs/casos-de-uso/uc02-capturar-ideia.md). */
@@ -32,9 +32,10 @@ type Props = {
   usuario: Usuario
   aoSair: () => void
   aoRevisar: () => void
+  aoNavegar: (aba: Aba) => void
 }
 
-export function Captura({ usuario, aoSair, aoRevisar }: Props) {
+export function Captura({ usuario, aoSair, aoRevisar, aoNavegar }: Props) {
   const [texto, setTexto] = useState('')
   const [ideias, setIdeias] = useState<Ideia[]>([])
   const [carregando, setCarregando] = useState(true)
@@ -276,7 +277,7 @@ export function Captura({ usuario, aoSair, aoRevisar }: Props) {
         </div>
       )}
 
-      <BarraDeNavegacao ativa="Capturar" />
+      <BarraDeNavegacao ativa="Capturar" aoNavegar={aoNavegar} />
 
       <Actions opened={perfilAberto} onBackdropClick={() => setPerfilAberto(false)}>
         <ActionsGroup>

@@ -10,4 +10,5 @@ urlpatterns = [
     path("api/", include("casos_de_uso.capturar_ideia.urls")),
     path("api/", include("casos_de_uso.organizar_ideias.urls")),
     path("api/", include("casos_de_uso.revisar_sugestoes.urls")),
+    path("api/", include("casos_de_uso.tarefas_do_dia.urls")),
 ]

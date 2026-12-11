@@ -8,12 +8,16 @@ import close from '@material-symbols/svg-400/rounded/close.svg'
 import dateRange from '@material-symbols/svg-400/rounded/date_range.svg'
 import deleteIcone from '@material-symbols/svg-400/rounded/delete.svg'
 import edit from '@material-symbols/svg-400/rounded/edit.svg'
-import editNote from '@material-symbols/svg-400/rounded/edit_note.svg'
 import editNotePreenchido from '@material-symbols/svg-400/rounded/edit_note-fill.svg'
+import editNote from '@material-symbols/svg-400/rounded/edit_note.svg'
+import eventUpcoming from '@material-symbols/svg-400/rounded/event_upcoming.svg'
 import flag from '@material-symbols/svg-400/rounded/flag.svg'
+import folder from '@material-symbols/svg-400/rounded/folder.svg'
 import help from '@material-symbols/svg-400/rounded/help.svg'
 import logout from '@material-symbols/svg-400/rounded/logout.svg'
 import menuBook from '@material-symbols/svg-400/rounded/menu_book.svg'
+import moreVert from '@material-symbols/svg-400/rounded/more_vert.svg'
+import repeat from '@material-symbols/svg-400/rounded/repeat.svg'
 import schedule from '@material-symbols/svg-400/rounded/schedule.svg'
 import stylusNote from '@material-symbols/svg-400/rounded/stylus_note.svg'
 import today from '@material-symbols/svg-400/rounded/today.svg'
@@ -39,10 +43,14 @@ const ICONES = {
   edit,
   edit_note: editNote,
   'edit_note-fill': editNotePreenchido,
+  event_upcoming: eventUpcoming,
   flag,
+  folder,
   help,
   logout,
   menu_book: menuBook,
+  more_vert: moreVert,
+  repeat,
   schedule,
   stylus_note: stylusNote,
   today,

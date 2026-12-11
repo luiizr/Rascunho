@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { App as AppKonsta, Page, Preloader } from 'konsta/react'
 import { prepararCsrf } from './api/cliente'
 import { obterSessao, sair, type Usuario } from './api/sessao'
+import type { Aba } from './componentes/BarraDeNavegacao'
 import { Captura } from './telas/Captura'
 import { CriarConta } from './telas/CriarConta'
 import { Entrar } from './telas/Entrar'
+import { Hoje } from './telas/Hoje'
 import { Revisao } from './telas/Revisao'
 
 /**
@@ -19,6 +21,7 @@ type Estado =
   | { tela: 'criarConta' }
   | { tela: 'captura'; usuario: Usuario }
   | { tela: 'revisao'; usuario: Usuario }
+  | { tela: 'hoje'; usuario: Usuario }
 
 export default function App() {
   const [estado, setEstado] = useState<Estado>({ tela: 'verificando' })
@@ -31,6 +34,10 @@ export default function App() {
   }, [])
 
   const abrirCaptura = (usuario: Usuario) => setEstado({ tela: 'captura', usuario })
+
+  // Troca de aba pela barra inferior; o Caderno ainda não existe.
+  const navegar = (usuario: Usuario) => (aba: Aba) =>
+    setEstado(aba === 'Hoje' ? { tela: 'hoje', usuario } : { tela: 'captura', usuario })
 
   async function encerrarSessao() {
     try {
@@ -60,8 +67,10 @@ export default function App() {
           usuario={estado.usuario}
           aoSair={encerrarSessao}
           aoRevisar={() => setEstado({ tela: 'revisao', usuario: estado.usuario })}
+          aoNavegar={navegar(estado.usuario)}
         />
       )}
+      {estado.tela === 'hoje' && <Hoje aoNavegar={navegar(estado.usuario)} />}
       {estado.tela === 'revisao' && <Revisao aoFechar={() => abrirCaptura(estado.usuario)} />}
     </AppKonsta>
   )
