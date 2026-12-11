@@ -145,7 +145,7 @@ function Formulario({ titulo, inicial, erros, enviando, aoSalvar, aoFechar }: Pr
               >
                 <option value="">Sem definir</option>
                 <option value="urgente">Urgente</option>
-                <option value="nao_urgente">Pode esperar</option>
+                <option value="nao_urgente">Sem pressa</option>
               </CampoDeEscolha>
             </div>
             <div className="grid grid-cols-2 gap-3">

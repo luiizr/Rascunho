@@ -6,6 +6,8 @@ export type Ideia = {
   id: number
   texto: string
   situacao: 'nao_organizada' | 'organizada'
+  /** Resposta a um "preciso de você"; vazia quando não houve pergunta. */
+  resposta: string
   criada_em: string
 }
 

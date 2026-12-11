@@ -17,6 +17,7 @@ export function CriarConta({ aoCriar, aoVoltar }: Props) {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
+  const [confirmacao, setConfirmacao] = useState('')
   const [erros, setErros] = useState<ErrosPorCampo>({})
   const [erroGeral, setErroGeral] = useState('')
   const [enviando, setEnviando] = useState(false)
@@ -25,6 +26,13 @@ export function CriarConta({ aoCriar, aoVoltar }: Props) {
     evento.preventDefault()
     setErros({})
     setErroGeral('')
+    // A confirmação só existe aqui na tela: ela evita criar a conta com um
+    // erro de digitação na senha, já que ainda não há como recuperá-la.
+    if (senha !== confirmacao) {
+      setErros({ confirmacao: ['As senhas não são iguais.'] })
+      setConfirmacao('')
+      return
+    }
     setEnviando(true)
     try {
       aoCriar(await criarConta(nome.trim(), email.trim(), senha))
@@ -36,6 +44,7 @@ export function CriarConta({ aoCriar, aoVoltar }: Props) {
       }
       // Por segurança, a senha não fica no formulário depois de um erro.
       setSenha('')
+      setConfirmacao('')
     } finally {
       setEnviando(false)
     }
@@ -89,6 +98,15 @@ export function CriarConta({ aoCriar, aoVoltar }: Props) {
             onChange={(e) => setSenha(e.target.value)}
             ajuda="Pelo menos 8 caracteres, sem ser parecida com o nome ou o e-mail"
             erro={erroDo('senha')}
+          />
+          <Campo
+            rotulo="Confirmar senha"
+            type="password"
+            autoComplete="new-password"
+            required
+            value={confirmacao}
+            onChange={(e) => setConfirmacao(e.target.value)}
+            erro={erroDo('confirmacao')}
           />
 
           {erroGeral && (

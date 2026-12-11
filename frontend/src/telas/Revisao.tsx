@@ -3,15 +3,17 @@ import { Page, Preloader, Toast } from 'konsta/react'
 import { ErroDaApi, type ErrosPorCampo } from '../api/cliente'
 import { apagarIdeia } from '../api/ideias'
 import {
-  NOMES_DAS_IMPORTANCIAS,
   NOMES_DOS_PERIODOS,
   aceitarSugestao,
   listarSugestoes,
+  organizarIdeias,
   recusarSugestao,
   responderSugestao,
+  resumoDaPrioridade,
   type CamposDaSugestao,
   type Sugestao,
 } from '../api/sugestoes'
+import { AguardandoAssistente } from '../componentes/AguardandoAssistente'
 import { Botao } from '../componentes/Botao'
 import { CampoDeTexto } from '../componentes/Campo'
 import { ChipDoTipo } from '../componentes/ChipDoTipo'
@@ -41,6 +43,11 @@ type Props = {
   aoFechar: () => void
 }
 
+/** O que a pessoa fez com cada sugestão, para o resumo do fim. */
+type Desfecho = 'aceita' | 'recusada' | 'respondida' | 'descartada'
+
+const NENHUM_DESFECHO: Record<Desfecho, number> = { aceita: 0, recusada: 0, respondida: 0, descartada: 0 }
+
 export function Revisao({ aoFechar }: Props) {
   const [pendentes, setPendentes] = useState<Sugestao[]>([])
   const [total, setTotal] = useState(0)
@@ -50,13 +57,18 @@ export function Revisao({ aoFechar }: Props) {
   const [editando, setEditando] = useState(false)
   const [errosDoEditor, setErrosDoEditor] = useState<ErrosPorCampo>({})
   const [aviso, setAviso] = useState('')
+  const [desfechos, setDesfechos] = useState(NENHUM_DESFECHO)
+  const [organizando, setOrganizando] = useState(false)
+
+  function comecar(lista: Sugestao[]) {
+    setPendentes(lista)
+    setTotal(lista.length)
+    setDesfechos(NENHUM_DESFECHO)
+  }
 
   useEffect(() => {
     listarSugestoes()
-      .then((lista) => {
-        setPendentes(lista)
-        setTotal(lista.length)
-      })
+      .then(comecar)
       .catch((falha) => setAviso(mensagemDe(falha)))
       .finally(() => setCarregando(false))
   }, [])
@@ -71,10 +83,11 @@ export function Revisao({ aoFechar }: Props) {
   const revisadas = total - pendentes.length
 
   /** Executa a ação e, se der certo, passa para a próxima sugestão. */
-  async function concluir(acao: () => Promise<void>) {
+  async function concluir(desfecho: Desfecho, acao: () => Promise<void>) {
     setEnviando(true)
     try {
       await acao()
+      setDesfechos((contagem) => ({ ...contagem, [desfecho]: contagem[desfecho] + 1 }))
       setPendentes((lista) => lista.slice(1))
       setResposta('')
       setEditando(false)
@@ -90,6 +103,21 @@ export function Revisao({ aoFechar }: Props) {
       setEnviando(false)
     }
   }
+
+  /** Manda de novo ao assistente as ideias que voltaram para a captura. */
+  async function organizarDeNovo() {
+    setOrganizando(true)
+    try {
+      await organizarIdeias()
+      comecar(await listarSugestoes())
+    } catch (falha) {
+      setAviso(mensagemDe(falha))
+    } finally {
+      setOrganizando(false)
+    }
+  }
+
+  if (organizando) return <AguardandoAssistente />
 
   return (
     <Page className="!bg-fundo">
@@ -137,16 +165,11 @@ export function Revisao({ aoFechar }: Props) {
             <Preloader />
           </div>
         ) : !atual ? (
-          <div className="py-12 text-center">
-            <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-tipo-habito text-tipo-on-habito">
-              <Icone nome="check_circle" className="h-8 w-8" />
-            </span>
-            <p className="titulo text-[26px] leading-8 font-bold text-texto">Tudo revisado</p>
-            <p className="mt-2 text-texto-suave">O que você aceitou já está nas suas listas.</p>
-            <Botao className="mt-8 w-full" onClick={aoFechar}>
-              Voltar para a captura
-            </Botao>
-          </div>
+          <ResumoDaRevisao
+            desfechos={desfechos}
+            aoOrganizarDeNovo={organizarDeNovo}
+            aoFechar={aoFechar}
+          />
         ) : (
           <>
             <section className="mb-4 rounded-2xl bg-recuo px-4 py-3">
@@ -164,7 +187,7 @@ export function Revisao({ aoFechar }: Props) {
                   <Botao
                     className="flex-1"
                     disabled={enviando}
-                    onClick={() => concluir(() => aceitarSugestao(atual.id))}
+                    onClick={() => concluir('aceita', () => aceitarSugestao(atual.id))}
                   >
                     <Icone nome="check" className="h-5 w-5" />
                     Aceitar
@@ -179,7 +202,7 @@ export function Revisao({ aoFechar }: Props) {
               <form
                 onSubmit={(evento) => {
                   evento.preventDefault()
-                  if (resposta.trim()) concluir(() => responderSugestao(atual.id, resposta.trim()))
+                  if (resposta.trim()) concluir('respondida', () => responderSugestao(atual.id, resposta.trim()))
                 }}
               >
                 <div className="rounded-2xl border border-atencao/20 bg-atencao-suave p-4 text-atencao">
@@ -208,7 +231,7 @@ export function Revisao({ aoFechar }: Props) {
                 <Botao
                   variante="texto"
                   disabled={enviando}
-                  onClick={() => concluir(() => recusarSugestao(atual.id))}
+                  onClick={() => concluir('recusada', () => recusarSugestao(atual.id))}
                 >
                   Não, obrigado
                 </Botao>
@@ -221,7 +244,7 @@ export function Revisao({ aoFechar }: Props) {
                 variante="texto"
                 disabled={enviando}
                 className="hover:!bg-erro-suave/60 hover:!text-erro"
-                onClick={() => concluir(() => apagarIdeia(atual.ideia.id))}
+                onClick={() => concluir('descartada', () => apagarIdeia(atual.ideia.id))}
               >
                 <Icone nome="delete" className="h-5 w-5" />
                 Descartar
@@ -238,7 +261,7 @@ export function Revisao({ aoFechar }: Props) {
           inicial={camposDe(atual)}
           erros={errosDoEditor}
           enviando={enviando}
-          aoSalvar={(campos) => concluir(() => aceitarSugestao(atual.id, campos))}
+          aoSalvar={(campos) => concluir('aceita', () => aceitarSugestao(atual.id, campos))}
           aoFechar={() => {
             setEditando(false)
             setErrosDoEditor({})
@@ -250,6 +273,85 @@ export function Revisao({ aoFechar }: Props) {
         {aviso}
       </Toast>
     </Page>
+  )
+}
+
+const plural = (quantidade: number, um: string, varios: string) =>
+  `${quantidade} ${quantidade === 1 ? um : varios}`
+
+/**
+ * Fim da revisão: diz o que aconteceu com cada sugestão, para ninguém
+ * voltar à captura sem entender por que algumas ideias continuam lá.
+ */
+function ResumoDaRevisao({
+  desfechos,
+  aoOrganizarDeNovo,
+  aoFechar,
+}: {
+  desfechos: Record<Desfecho, number>
+  aoOrganizarDeNovo: () => void
+  aoFechar: () => void
+}) {
+  const linhas: { icone: NomeDoIcone; texto: string }[] = []
+  const { aceita, respondida, recusada, descartada } = desfechos
+  // Escolhe a forma do verbo pela quantidade: "voltou" ou "voltaram".
+  const conforme = (quantidade: number, um: string, varios: string) => (quantidade === 1 ? um : varios)
+  if (aceita)
+    linhas.push({
+      icone: 'check_circle',
+      texto: `${plural(aceita, 'aceita', 'aceitas')}: ${conforme(aceita, 'já está guardada e vai', 'já estão guardadas e vão')} aparecer em Hoje e Semana quando essas telas chegarem.`,
+    })
+  if (respondida)
+    linhas.push({
+      icone: 'help',
+      texto: `${plural(respondida, 'respondida', 'respondidas')}: ${conforme(respondida, 'voltou', 'voltaram')} para a captura com a sua resposta. Organize de novo para o assistente usar o que você disse.`,
+    })
+  if (recusada)
+    linhas.push({
+      icone: 'close',
+      texto: `${plural(recusada, 'recusada', 'recusadas')}: ${conforme(recusada, 'voltou', 'voltaram')} para a captura como ${conforme(recusada, 'ideia solta', 'ideias soltas')}.`,
+    })
+  if (descartada)
+    linhas.push({
+      icone: 'delete',
+      texto: `${plural(descartada, 'descartada', 'descartadas')}: ${conforme(descartada, 'foi apagada', 'foram apagadas')}.`,
+    })
+
+  return (
+    <div className="py-8">
+      <div className="text-center">
+        <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-tipo-habito text-tipo-on-habito">
+          <Icone nome="check_circle" className="h-8 w-8" />
+        </span>
+        <p className="titulo text-[26px] leading-8 font-bold text-texto">Tudo revisado</p>
+      </div>
+
+      {linhas.length > 0 && (
+        <ul className="mt-6 space-y-2">
+          {linhas.map((linha) => (
+            <li
+              key={linha.icone}
+              className="flex gap-3 rounded-2xl border border-borda/40 bg-cartao p-4 text-sm text-texto"
+            >
+              <Icone nome={linha.icone} className="h-5 w-5 shrink-0 text-texto-suave" />
+              {linha.texto}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div className="mt-8 space-y-2">
+        {respondida > 0 && (
+          <Botao className="w-full" onClick={aoOrganizarDeNovo}>
+            <Icone nome="wand_stars" className="h-5 w-5" />
+            Organizar de novo com as respostas
+          </Botao>
+        )}
+        <Botao variante={respondida > 0 ? 'suave' : 'principal'} className="w-full" onClick={aoFechar}>
+          Voltar para a captura
+        </Botao>
+      </div>
+    </div>
   )
 }
 
@@ -266,6 +368,7 @@ function CartaoDaSugestao({ sugestao }: { sugestao: Sugestao }) {
   // Importância, urgência, período e duração só valem para tarefas e
   // projetos; hábitos e "algum dia" não usam esses campos ao serem aceitos.
   const temPrazo = sugestao.tipo === 'tarefa' || sugestao.tipo === 'projeto'
+  const prioridade = resumoDaPrioridade(sugestao.importancia, sugestao.urgencia)
 
   return (
     <section className="rounded-2xl border border-primaria/20 bg-cartao p-4 shadow-suave">
@@ -299,12 +402,9 @@ function CartaoDaSugestao({ sugestao }: { sugestao: Sugestao }) {
         </>
       )}
 
-      {temPrazo && (sugestao.importancia || sugestao.urgencia || sugestao.periodo || sugestao.duracao_minutos) && (
+      {temPrazo && (prioridade || sugestao.periodo || sugestao.duracao_minutos) && (
         <div className="mt-4 flex flex-wrap gap-1.5">
-          {sugestao.importancia && (
-            <Detalhe>{NOMES_DAS_IMPORTANCIAS[sugestao.importancia]}</Detalhe>
-          )}
-          {sugestao.urgencia && <Detalhe>{sugestao.urgencia === 'urgente' ? 'Urgente' : 'Pode esperar'}</Detalhe>}
+          {prioridade && <Detalhe icone="flag">{prioridade}</Detalhe>}
           {sugestao.periodo && <Detalhe icone="calendar_today">{NOMES_DOS_PERIODOS[sugestao.periodo]}</Detalhe>}
           {sugestao.duracao_minutos && <Detalhe icone="schedule">{`${sugestao.duracao_minutos} min`}</Detalhe>}
         </div>

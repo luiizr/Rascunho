@@ -17,6 +17,7 @@
 2. O usuário aceita.
 3. A API cria o item correspondente (tarefa, projeto com subtarefas, hábito ou ideia para algum dia) e marca a ideia como organizada.
 4. O app mostra a próxima sugestão, até acabar.
+5. O app mostra um resumo do que aconteceu com cada sugestão: quantas foram aceitas, respondidas, recusadas e descartadas, e para onde cada uma foi.
 
 ## Extensões
 
@@ -24,7 +25,7 @@
 - **2b.** O usuário recusa: a ideia volta a ficar não organizada.
 - **2c.** O usuário descarta a ideia: ela é apagada.
 - **1a.** Em vez de sugestão, há um "preciso de você": o app mostra a pergunta do assistente.
-  - **1a1.** O usuário responde, e a ideia volta para o UC03 com a resposta junto.
+  - **1a1.** O usuário responde, e a ideia volta para a captura com a resposta junto, marcada como "Respondida". No resumo do passo 5, o app oferece organizar de novo na hora (UC03), para o assistente usar a resposta.
   - **1a2.** O usuário prefere organizar sozinho e preenche os campos.
 
 ## Prioridade e frequência

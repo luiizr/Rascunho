@@ -83,10 +83,41 @@ body {
   }
 }
 
-/* Quem pediu menos movimento ao sistema vê a barra parada. */
+/* A ilustração da espera sobe e desce devagar. */
+.flutuar {
+  animation: flutuar 4s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Quem pediu menos movimento ao sistema vê tudo parado. */
 @media (prefers-reduced-motion: reduce) {
-  .barra-indeterminada {
+  .barra-indeterminada,
+  .flutuar {
     animation: none;
     transform: none;
   }
+}
+
+/*
+ * O Tailwind v4 deixou de pôr o cursor de mãozinha nos botões. Ele volta
+ * aqui para tudo que é clicável e não está desativado, como sugere o guia
+ * de atualização do Tailwind.
+ */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not(:disabled),
+  select:not(:disabled),
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+/* A ilustração tem fundo próprio; as bordas somem para ela se misturar à tela. */
+.ilustracao {
+  mask-image: radial-gradient(ellipse 50% 50% at center, #000 70%, transparent 100%);
 }

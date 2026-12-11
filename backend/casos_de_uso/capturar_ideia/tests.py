@@ -32,6 +32,20 @@ class CapturarIdeiaTests(APITestCase):
         self.assertEqual(resposta.status_code, 400)
         self.assertFalse(Ideia.objects.exists())
 
+    def test_lista_mostra_a_resposta_dada_ao_assistente(self):
+        Ideia.objects.create(usuario=self.ana, texto="resolver aquilo", resposta="pagar o boleto do cartão")
+        Ideia.objects.create(usuario=self.ana, texto="ligar pro dentista")
+
+        ideias = {ideia["texto"]: ideia for ideia in self.client.get("/api/ideias/").json()}
+
+        self.assertEqual(ideias["resolver aquilo"]["resposta"], "pagar o boleto do cartão")
+        self.assertEqual(ideias["ligar pro dentista"]["resposta"], "")
+
+    def test_nao_aceita_resposta_ao_criar(self):
+        self.client.post("/api/ideias/", {"texto": "x", "resposta": "inventada"}, format="json")
+
+        self.assertEqual(Ideia.objects.get().resposta, "")
+
     def test_lista_so_as_ideias_do_proprio_usuario_mais_novas_primeiro(self):
         Ideia.objects.create(usuario=self.ana, texto="primeira")
         Ideia.objects.create(usuario=self.ana, texto="segunda")

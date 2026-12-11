@@ -77,3 +77,16 @@ export const NOMES_DAS_IMPORTANCIAS: Record<Importancia, string> = {
   media: 'Importante',
   baixa: 'Pouco importante',
 }
+
+/**
+ * Junta importância e urgência numa frase só, para não parecer que uma
+ * contradiz a outra ("Importante" ao lado de "Pode esperar" confundia).
+ * Exemplos: "Importante e urgente", "Muito importante, sem pressa".
+ */
+export function resumoDaPrioridade(importancia: Importancia | '', urgencia: Urgencia | ''): string {
+  const urgente = urgencia === 'urgente'
+  if (!importancia) return urgencia ? (urgente ? 'Urgente' : 'Sem pressa') : ''
+  const nome = NOMES_DAS_IMPORTANCIAS[importancia]
+  if (!urgencia) return nome
+  return urgente ? `${nome} e urgente` : `${nome}, sem pressa`
+}

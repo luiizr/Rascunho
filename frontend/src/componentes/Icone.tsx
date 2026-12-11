@@ -10,6 +10,7 @@ import deleteIcone from '@material-symbols/svg-400/rounded/delete.svg'
 import edit from '@material-symbols/svg-400/rounded/edit.svg'
 import editNote from '@material-symbols/svg-400/rounded/edit_note.svg'
 import editNotePreenchido from '@material-symbols/svg-400/rounded/edit_note-fill.svg'
+import flag from '@material-symbols/svg-400/rounded/flag.svg'
 import help from '@material-symbols/svg-400/rounded/help.svg'
 import logout from '@material-symbols/svg-400/rounded/logout.svg'
 import menuBook from '@material-symbols/svg-400/rounded/menu_book.svg'
@@ -38,6 +39,7 @@ const ICONES = {
   edit,
   edit_note: editNote,
   'edit_note-fill': editNotePreenchido,
+  flag,
   help,
   logout,
   menu_book: menuBook,

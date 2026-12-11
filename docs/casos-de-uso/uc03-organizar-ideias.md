@@ -24,6 +24,7 @@
 
 - **3a.** Groq fora do ar ou sem cota: a API tenta o Gemini.
 - **3b.** Os dois falham: a API avisa que o assistente está indisponível; as ideias ficam como estavam e o resto do app continua funcionando.
+- **3c.** Ideia que não diz o que fazer de concreto ("terminar o sistema" sem dizer o que falta): o assistente é instruído a responder "preciso de você" em vez de inventar etapas genéricas.
 - **4a.** Resposta fora do formato: a API descarta a resposta daquela ideia e a marca como "preciso de você", sem inventar nada no lugar.
 
 ## Prioridade e frequência

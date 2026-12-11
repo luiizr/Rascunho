@@ -58,7 +58,8 @@ Do Stitch, foram aproveitados:
 - títulos em Plus Jakarta Sans e texto em Inter;
 - campo de captura em cartão com botão "Salvar" visível;
 - botão de organizar em largura total, perto do polegar;
-- tela de espera enquanto o assistente trabalha.
+- tela de espera enquanto o assistente trabalha;
+- a ilustração da pessoa organizando os pensamentos, usada na espera e na captura vazia. Ela foi convertida para WebP (de 937 KB para 19 KB) e tem as bordas esfumadas para se misturar ao fundo. A licença de imagens geradas pelo Stitch não foi conferida; o uso é decisão do autor do projeto.
 
 Ficou de fora o que contraria os casos de uso:
 
@@ -70,8 +71,7 @@ Ficou de fora o que contraria os casos de uso:
 | Abas Inbox / Organizado / Ajustes | As abas são Capturar, Hoje, Semana e Caderno (seção 8) |
 | Barra com porcentagem e etapas na espera | A API faz um pedido só e não sabe o progresso; a barra não finge porcentagem |
 | Botão de microfone e editar ideia solta | Não estão no escopo nem no UC02 |
-| Ilustração gerada | Licença de uso não confirmada para um repositório público |
-| Cores coral e âmbar nas prioridades | A cor já identifica o tipo do item; importância e urgência aparecem só como texto |
+| Cores coral e âmbar nas prioridades | A cor já identifica o tipo do item; importância e urgência aparecem só como texto, numa frase só ("Importante, sem pressa"), para uma não parecer contradizer a outra |
 
 ## 4. Tokens de cor
 
@@ -124,6 +124,8 @@ Calculado com a fórmula da WCAG e conferido no navegador, nas cores que o app r
 As abas ainda não implementadas aparecem desativadas, com opacidade reduzida. Componentes desativados não entram na exigência de contraste da WCAG [D4].
 
 O tema escuro ainda não foi definido para a base nova.
+
+Todo elemento clicável mostra o cursor de mãozinha. O Tailwind v4 tirou esse cursor dos botões por padrão, então ele volta por uma regra em `frontend/src/index.css`, a mesma sugerida no guia de atualização do Tailwind [D24].
 
 ## 5. Tipografia
 
@@ -230,3 +232,4 @@ A tela de captura (`frontend/src/telas/Captura.tsx`) foi montada com componentes
 - D21. Konsta UI. Release notes. https://konstaui.com/release-notes
 - D22. Fontsource. Inter (pacote `@fontsource/inter`, licença OFL-1.1). https://fontsource.org/fonts/inter
 - D23. Fontsource. Plus Jakarta Sans (pacote `@fontsource/plus-jakarta-sans`, licença OFL-1.1). https://fontsource.org/fonts/plus-jakarta-sans
+- D24. Tailwind CSS. Upgrade guide, seção "Buttons use the default cursor". https://tailwindcss.com/docs/upgrade-guide

@@ -4,6 +4,7 @@ import { ErroDaApi } from '../api/cliente'
 import { apagarIdeia, guardarIdeia, listarIdeias, type Ideia } from '../api/ideias'
 import type { Usuario } from '../api/sessao'
 import { listarSugestoes, organizarIdeias } from '../api/sugestoes'
+import ilustracao from '../assets/mente-organizando.webp'
 import { AguardandoAssistente } from '../componentes/AguardandoAssistente'
 import { BarraDeNavegacao } from '../componentes/BarraDeNavegacao'
 import { Icone } from '../componentes/Icone'
@@ -211,7 +212,14 @@ export function Captura({ usuario, aoSair, aoRevisar }: Props) {
               <Preloader />
             </div>
           ) : ideias.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-borda bg-cartao/60 px-6 py-10 text-center">
+            <div className="rounded-2xl border border-dashed border-borda bg-cartao/60 px-6 pt-4 pb-8 text-center">
+              <img
+                src={ilustracao}
+                alt=""
+                width={640}
+                height={533}
+                className="ilustracao mx-auto mb-2 h-auto w-48"
+              />
               <p className="titulo text-lg font-semibold text-texto">Cabeça leve</p>
               <p className="mt-1 text-sm text-texto-suave">Nada por aqui ainda. Escreva a primeira ideia acima.</p>
             </div>
@@ -228,6 +236,15 @@ export function Captura({ usuario, aoSair, aoRevisar }: Props) {
                       <Icone nome="schedule" className="h-3.5 w-3.5" />
                       {haQuantoTempo(ideia.criada_em)}
                     </p>
+                    {ideia.resposta && (
+                      <p className="text-[13px] text-texto-suave">
+                        <span className="mr-1.5 inline-flex items-center gap-1 rounded-full bg-primaria-suave px-2 py-0.5 text-xs font-semibold text-primaria-forte">
+                          <Icone nome="check" className="h-3.5 w-3.5" />
+                          Respondida
+                        </span>
+                        {ideia.resposta}
+                      </p>
+                    )}
                   </div>
                   <button
                     type="button"

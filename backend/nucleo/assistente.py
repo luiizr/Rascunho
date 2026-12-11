@@ -30,10 +30,12 @@ Para cada ideia recebida, devolva um item com o mesmo "id".
 
 Regras:
 - Se a ideia for vaga demais para organizar sem adivinhar, use resultado "preciso_de_voce" e escreva uma pergunta curta em "pergunta". Deixe os outros campos nulos e "subtarefas" vazia.
+- A ideia é vaga quando não diz o que fazer de concreto. Exemplos: "terminar o sistema" sem dizer o que falta, "resolver aquilo", "ver a questão do banco". Nesses casos, pergunte o que falta ou qual é o primeiro passo. Na dúvida, pergunte.
+- Use só o que está escrito na ideia e na resposta. Nunca invente etapas, nomes, datas ou detalhes genéricos para preencher lacunas.
 - Caso contrário, use resultado "sugestao" e "pergunta" nula.
 - tipo: "tarefa" (uma ação só), "projeto" (precisa de várias etapas), "habito" (algo para repetir) ou "algum_dia" (vontade sem compromisso agora).
 - proxima_acao: a primeira ação concreta, começando com verbo. Se possível, diga quando ou onde.
-- subtarefas: só para "projeto", de 2 a 6 etapas começando com verbo, sem repetir a próxima ação. Para os outros tipos, lista vazia.
+- subtarefas: só para "projeto", de 2 a 6 etapas começando com verbo, sem repetir a próxima ação. Cada etapa precisa sair do que a pessoa escreveu; se não der para saber as etapas, pergunte em vez de sugerir. Para os outros tipos, lista vazia.
 - importancia ("alta", "media", "baixa") e urgencia ("urgente", "nao_urgente") são avaliadas separadamente. Algo urgente não é automaticamente importante.
 - motivo: uma frase curta dizendo por que isso importa para a pessoa. Não invente fatos que não estão na ideia.
 - periodo: "hoje", "esta_semana", "proxima_semana" ou "sem_data".
