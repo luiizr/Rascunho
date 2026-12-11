@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mente Serena — Organização em Ação (IA)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e1e3e4",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-fixed-dim": "#c3c0ff",
+            "error-container": "#ffdad6",
+            "surface-container": "#edeeef",
+            "primary": "#3525cd",
+            "on-tertiary-container": "#ffd4a4",
+            "outline-variant": "#c7c4d8",
+            "surface-variant": "#e1e3e4",
+            "inverse-on-surface": "#f0f1f2",
+            "inverse-surface": "#2e3132",
+            "on-secondary": "#ffffff",
+            "outline": "#777587",
+            "background": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e7e8e9",
+            "surface-bright": "#f8f9fa",
+            "on-secondary-container": "#fffbff",
+            "primary-container": "#4f46e5",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-secondary-fixed-variant": "#92002a",
+            "secondary-container": "#dc2c4f",
+            "on-background": "#191c1d",
+            "surface-dim": "#d9dadb",
+            "tertiary": "#684000",
+            "on-surface": "#191c1d",
+            "on-primary-fixed": "#0f0069",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-low": "#f3f4f5",
+            "tertiary-fixed-dim": "#ffb95f",
+            "tertiary-container": "#885500",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-secondary-fixed": "#40000d",
+            "surface-tint": "#4d44e3",
+            "surface": "#f8f9fa",
+            "secondary-fixed": "#ffdadb",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#b90538",
+            "on-surface-variant": "#464555"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .ambient-card {
+      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
+    }
+    @keyframes gentle-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .animate-gentle-pulse {
+      animation: gentle-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex antialiased">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-inverse-surface flex flex-col justify-between p-4 z-20">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">spa</span>
+</div>
+<div>
+<div class="text-title-lg font-title-lg text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">Mente Serena</div>
+<div class="font-label-md text-label-md text-on-surface-variant">Produtividade Calma</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navegação principal" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="inbox">inbox</span>
+<span class="font-label-lg text-label-lg">Inbox</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-fixed/60 text-primary dark:text-inverse-primary font-semibold hover:bg-surface-container dark:hover:bg-inverse-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-lg text-label-lg">Organizado</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Ajustes</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Footer -->
+<div class="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-surface-container transition-all duration-200 cursor-pointer">
+<img alt="Avatar do usuário" class="w-9 h-9 rounded-full object-cover bg-surface-container-high" data-alt="Portrait of a calm Brazilian creative professional in soft natural daylight, wearing a minimalist neutral linen shirt against a clean off-white studio background. Soft editorial lighting, serene expression, high-key light-mode aesthetic matching a calm productivity app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIxcFgktQWDiCMiRO45Cn2iWjzRStFxp9_6hIPVcyKI9f1RfYBUp6cnUNKsxq5htgFtnfEeXKbynx_zwV349vmMJ5fBUkMp23GBt4WOcA5X_Ttm7SRVs-cNd4YpRXKykVNblGE5JI5ttJu_I0OHU7DIVP7EbC87lyBtzvpYN_1fvMOSXNkaU6s-D6frTMRxGpUEK9N4aqK0Ec1fCji6btZulEkpLFZTBq5_n7_ACDp"/>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Camila Rocha</p>
+<p class="font-label-md text-label-md text-on-surface-variant truncate">Modo Foco</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen flex flex-col items-center justify-center px-6 py-10">
+<div class="w-full max-w-2xl flex flex-col items-center">
+<!-- Central Processing Card -->
+<section class="w-full bg-surface-container-lowest rounded-xl border border-outline-variant/40 ambient-card p-8 md:p-10 flex flex-col items-center text-center">
+<!-- Generous Illustration -->
+<div class="w-56 h-56 md:w-64 md:h-64 mb-6 rounded-xl overflow-hidden bg-surface flex items-center justify-center">
+<img alt="Ilustração de organização mental com inteligência artificial" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBEN0ShqgTFGgCqrz5c2mfiQ4XFxIhLemd5HflEBZ213RfqLB_aeK5fp4XpIFTSlr5WzFrDisHZK0h6RF-ed3UsYhpnrmu3eiXXoM-miX4vkq_cVQLeCa6LRf0LquO_PN7YCEVVMzxx04DJHTRx-OHF4IAQ8NWTnhbpYvzu9Q8S-GOhzxSSvYUhX9nZQL5n2cIhZLcSwn_VAxaPfBFhdtxUD-v4cCjvR4fn2FCCK_5S1Q"/>
+</div>
+<!-- Title & Subtitle -->
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">
+          Organizando seus pensamentos...
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-8">
+          A IA está agrupando suas notas em subcategorias e definindo prioridades
+        </p>
+<!-- Progress Bar Section -->
+<div class="w-full max-w-md mb-8 text-left">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface-variant">Processamento inteligente</span>
+<span class="font-label-md text-label-md text-primary font-semibold">72%</span>
+</div>
+<div class="w-full h-2.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-500" style="width: 72%;"></div>
+</div>
+</div>
+<!-- Processing Steps List -->
+<ul class="w-full max-w-md space-y-3 text-left">
+<!-- Step 1: Completed -->
+<li class="flex items-center gap-3.5 p-3 rounded-xl bg-surface-container-low/70">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">
+              Analisando 5 pensamentos
+            </span>
+</li>
+<!-- Step 2: In Progress -->
+<li class="flex items-center gap-3.5 p-3 rounded-xl bg-primary-fixed/35 border border-primary-container/20">
+<div class="w-7 h-7 rounded-full bg-primary-container flex items-center justify-center text-on-primary shrink-0 animate-gentle-pulse">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+</div>
+<span class="font-title-md text-title-md text-primary">
+              Criando subcategorias: Trabalho, Pessoal, Ideias
+            </span>
+</li>
+<!-- Step 3: Pending -->
+<li class="flex items-center gap-3.5 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/30">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-outline shrink-0">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">
+              Definindo prioridades (Alta, Média, Baixa)
+            </span>
+</li>
+</ul>
+</section>
+<!-- Discreet Cancel Action -->
+<div class="mt-6">
+<button class="px-5 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all duration-200 active:scale-[0.98]" type="button">
+          Cancelar
+        </button>
+</div>
+</div>
+</main>
+</body></html>

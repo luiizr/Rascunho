@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalhes da Tarefa — Mente Serena</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e1e3e4",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-fixed-dim": "#c3c0ff",
+            "error-container": "#ffdad6",
+            "surface-container": "#edeeef",
+            "primary": "#3525cd",
+            "on-tertiary-container": "#ffd4a4",
+            "outline-variant": "#c7c4d8",
+            "surface-variant": "#e1e3e4",
+            "inverse-on-surface": "#f0f1f2",
+            "inverse-surface": "#2e3132",
+            "on-secondary": "#ffffff",
+            "outline": "#777587",
+            "background": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "surface-container-high": "#e7e8e9",
+            "surface-bright": "#f8f9fa",
+            "on-secondary-container": "#fffbff",
+            "primary-container": "#4f46e5",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-secondary-fixed-variant": "#92002a",
+            "secondary-container": "#dc2c4f",
+            "on-background": "#191c1d",
+            "surface-dim": "#d9dadb",
+            "tertiary": "#684000",
+            "on-surface": "#191c1d",
+            "on-primary-fixed": "#0f0069",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed": "#e2dfff",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-low": "#f3f4f5",
+            "tertiary-fixed-dim": "#ffb95f",
+            "tertiary-container": "#885500",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-secondary-fixed": "#40000d",
+            "surface-tint": "#4d44e3",
+            "surface": "#f8f9fa",
+            "secondary-fixed": "#ffdadb",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#dad7ff",
+            "on-primary-fixed-variant": "#3323cc",
+            "tertiary-fixed": "#ffddb8",
+            "secondary": "#b90538",
+            "on-surface-variant": "#464555"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ambient-shadow {
+      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low dark:bg-inverse-surface flex flex-col justify-between p-4 z-20">
+<div class="flex flex-col gap-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-2">
+<div class="w-9 h-9 rounded-xl bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-surface dark:text-inverse-on-surface font-bold tracking-tight">Mente Serena</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Produtividade Calma</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navegação principal" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span class="font-label-lg text-label-lg">Inbox</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-primary-fixed/50 text-primary dark:text-inverse-primary font-semibold hover:bg-surface-container dark:hover:bg-inverse-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-lg text-label-lg">Organizado</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-inverse-surface hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span class="font-label-lg text-label-lg">Ajustes</span>
+</a>
+</nav>
+</div>
+<!-- User Profile Footer -->
+<div class="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-surface-container transition-colors duration-200 cursor-pointer">
+<img alt="Avatar do usuário" class="w-9 h-9 rounded-full object-cover bg-surface-container-high" data-alt="A serene, minimalist portrait of a young Brazilian professional woman in a bright, sunlit modern studio. Soft natural lighting, warm neutral tones with subtle indigo and off-white accents, conveying calm productivity and mental clarity. Clean, modern editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-zaWACfGbFC_DtHCbdnM4dK--Vi4MR07-xGWLIPzf6iycn1g59U8HRqyZ1KNkgttLudTYU2ev77PIFBAqw-6yUi67zBL7_gAZoi5AQZrUDmHUN-BKhI5P9w40kMm_9z7l0RvKNvsnh3G2yB6rYIqhrqmWKYRH-SQX2NxD87H9m8ZnKS9imxdmuCJpLkxw0swEveWeWRQsROMadRTokfEzuO0OgQoEQeKcqSLEUEJ1"/>
+<div class="flex flex-col min-w-0">
+<span class="font-title-md text-title-md text-on-surface truncate">Mariana Silva</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Plano Calmo</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen px-10 py-8">
+<div class="max-w-5xl mx-auto">
+<!-- Top Back Action -->
+<div class="mb-6">
+<button class="inline-flex items-center gap-2 px-3 py-1.5 -ml-3 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-all duration-200 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+<span class="font-label-lg text-label-lg">Voltar</span>
+</button>
+</div>
+<!-- 2-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column (Main Task Details) -->
+<section class="lg:col-span-8 flex flex-col gap-6">
+<!-- Task Header Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 ambient-shadow flex flex-col gap-5">
+<div class="flex items-center justify-between gap-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed/60 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]">work</span>
+                Trabalho
+              </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+              Enviar relatório trimestral para a Ana
+            </h1>
+<!-- Priority Selector -->
+<div class="flex flex-wrap items-center gap-3 pt-1">
+<span class="font-label-md text-label-md text-on-surface-variant mr-1">Prioridade:</span>
+<div aria-label="Prioridade da tarefa" class="inline-flex items-center gap-2" id="priority-selector" role="radiogroup">
+<button aria-checked="true" class="priority-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-secondary-fixed text-secondary font-semibold transition-all duration-200 active:scale-[0.98]" data-priority="alta" role="radio" type="button">
+                  Alta
+                </button>
+<button aria-checked="false" class="priority-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all duration-200 active:scale-[0.98]" data-priority="media" role="radio" type="button">
+                  Média
+                </button>
+<button aria-checked="false" class="priority-btn px-3.5 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all duration-200 active:scale-[0.98]" data-priority="baixa" role="radio" type="button">
+                  Baixa
+                </button>
+</div>
+</div>
+</div>
+<!-- Subtasks Card -->
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/40 ambient-shadow flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface" id="subtask-counter">Subtarefas (1/3)</h2>
+<span class="font-label-md text-label-md text-primary font-semibold" id="subtask-percent">33%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="subtask-progress" style="width: 33%;"></div>
+</div>
+<!-- Subtask List -->
+<ul class="flex flex-col gap-3" id="subtask-list">
+<li class="subtask-item flex items-center gap-3 p-3 rounded-xl bg-surface-container-low/60 hover:bg-surface-container-low transition-colors duration-200">
+<button aria-label="Marcar subtarefa" aria-pressed="true" class="subtask-checkbox w-5 h-5 rounded-lg bg-primary-container border border-primary-container flex items-center justify-center text-on-primary transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</button>
+<span class="subtask-text font-body-md text-body-md text-on-surface-variant line-through">Coletar métricas de vendas do Q3</span>
+</li>
+<li class="subtask-item flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/40 hover:bg-surface-container-low/50 transition-colors duration-200">
+<button aria-label="Marcar subtarefa" aria-pressed="false" class="subtask-checkbox w-5 h-5 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-transparent transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</button>
+<span class="subtask-text font-body-md text-body-md text-on-surface">Atualizar gráficos no slide principal</span>
+</li>
+<li class="subtask-item flex items-center gap-3 p-3 rounded-xl bg-surface-container-lowest border border-outline-variant/40 hover:bg-surface-container-low/50 transition-colors duration-200">
+<button aria-label="Marcar subtarefa" aria-pressed="false" class="subtask-checkbox w-5 h-5 rounded-lg bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-transparent transition-all duration-200 shrink-0" type="button">
+<span class="material-symbols-outlined text-[15px]">check</span>
+</button>
+<span class="subtask-text font-body-md text-body-md text-on-surface">Enviar e-mail com resumo executivo</span>
+</li>
+</ul>
+<!-- Add Subtask Button -->
+<div class="pt-1">
+<button class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-primary hover:bg-primary-fixed/40 font-label-lg text-label-lg transition-all duration-200 active:scale-[0.98]" id="add-subtask-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+ Adicionar subtarefa</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right Column (Metadata & Primary Action) -->
+<aside class="lg:col-span-4 flex flex-col gap-5">
+<!-- Due Date Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 ambient-shadow flex items-center justify-between gap-3">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant">Prazo</div>
+<div class="font-title-md text-title-md text-on-surface">Sexta-feira, 18:00</div>
+</div>
+</div>
+<button class="font-label-md text-label-md text-primary hover:underline px-2 py-1 rounded-lg hover:bg-primary-fixed/30 transition-colors" type="button">
+              Alterar
+            </button>
+</div>
+<!-- Original Inbox Note Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 border border-outline-variant/40 ambient-shadow flex flex-col gap-3">
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">format_quote</span>
+<span class="font-label-md text-label-md">Nota original (Inbox)</span>
+</div>
+<blockquote class="p-3.5 rounded-xl bg-surface-container-low font-body-md text-body-md text-on-surface-variant italic">
+              "Enviar relatório trimestral para a Ana até sexta"
+            </blockquote>
+</div>
+<!-- Primary Complete Action -->
+<button class="w-full py-3.5 px-5 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary transition-all duration-200 active:scale-[0.98] ambient-shadow" id="complete-task-btn" type="button">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Concluir Tarefa</span>
+</button>
+</aside>
+</div>
+</div>
+</main>
+<script>
+    // Priority selector interaction
+    const priorityButtons = document.querySelectorAll('.priority-btn');
+    priorityButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        priorityButtons.forEach(b => {
+          b.classList.remove('bg-secondary-fixed', 'text-secondary', 'bg-tertiary-fixed', 'text-tertiary', 'bg-primary-fixed', 'text-primary', 'font-semibold');
+          b.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          b.setAttribute('aria-checked', 'false');
+        });
+
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.add('font-semibold');
+
+        const p = btn.dataset.priority;
+        if (p === 'alta') {
+          btn.classList.add('bg-secondary-fixed', 'text-secondary');
+        } else if (p === 'media') {
+          btn.classList.add('bg-tertiary-fixed', 'text-tertiary');
+        } else {
+          btn.classList.add('bg-primary-fixed', 'text-primary');
+        }
+      });
+    });
+
+    // Subtask checkbox & progress bar interaction
+    function updateSubtaskProgress() {
+      const items = document.querySelectorAll('.subtask-item');
+      const total = items.length;
+      const checked = document.querySelectorAll('.subtask-checkbox[aria-pressed="true"]').length;
+      const percent = total > 0 ? Math.round((checked / total) * 100) : 0;
+
+      document.getElementById('subtask-counter').textContent = `Subtarefas (${checked}/${total})`;
+      document.getElementById('subtask-percent').textContent = `${percent}%`;
+      document.getElementById('subtask-progress').style.width = `${percent}%`;
+    }
+
+    document.getElementById('subtask-list').addEventListener('click', (e) => {
+      const checkbox = e.target.closest('.subtask-checkbox');
+      if (!checkbox) return;
+
+      const isPressed = checkbox.getAttribute('aria-pressed') === 'true';
+      const item = checkbox.closest('.subtask-item');
+      const text = item.querySelector('.subtask-text');
+
+      if (isPressed) {
+        checkbox.setAttribute('aria-pressed', 'false');
+        checkbox.classList.remove('bg-primary-container', 'border-primary-container', 'text-on-primary');
+        checkbox.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-transparent');
+        item.classList.remove('bg-surface-container-low/60');
+        item.classList.add('bg-surface-container-lowest', 'border', 'border-outline-variant/40');
+        text.classList.remove('line-through', 'text-on-surface-variant');
+        text.classList.add('text-on-surface');
+      } else {
+        checkbox.setAttribute('aria-pressed', 'true');
+        checkbox.classList.remove('bg-surface-container-lowest', 'border-outline-variant', 'text-transparent');
+        checkbox.classList.add('bg-primary-container', 'border-primary-container', 'text-on-primary');
+        item.classList.remove('bg-surface-container-lowest', 'border', 'border-outline-variant/40');
+        item.classList.add('bg-surface-container-low/60');
+        text.classList.remove('text-on-surface');
+        text.classList.add('line-through', 'text-on-surface-variant');
+      }
+
+      updateSubtaskProgress();
+    });
+
+    // Complete Task button micro-interaction
+    const completeBtn = document.getElementById('complete-task-btn');
+    completeBtn.addEventListener('click', () => {
+      completeBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">task_alt</span><span>Tarefa Concluída!</span>';
+      completeBtn.classList.remove('bg-primary-container', 'hover:bg-primary');
+      completeBtn.classList.add('bg-primary', 'opacity-90');
+    });
+  </script>
+</body></html>

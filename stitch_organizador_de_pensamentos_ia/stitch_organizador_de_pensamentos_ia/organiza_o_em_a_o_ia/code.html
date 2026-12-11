@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Organização em Ação (IA) — Mente Serena</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#3525cd",
+            "tertiary-container": "#885500",
+            "on-secondary-fixed": "#40000d",
+            "on-primary-fixed": "#0f0069",
+            "on-surface": "#191c1d",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-container": "#4f46e5",
+            "on-secondary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#ffd4a4",
+            "surface-dim": "#d9dadb",
+            "on-error": "#ffffff",
+            "background": "#f8f9fa",
+            "on-surface-variant": "#464555",
+            "tertiary-fixed-dim": "#ffb95f",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdadb",
+            "surface-container": "#edeeef",
+            "secondary-container": "#dc2c4f",
+            "primary-fixed-dim": "#c3c0ff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#dad7ff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline": "#777587",
+            "tertiary": "#684000",
+            "surface-variant": "#e1e3e4",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1d",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#b90538",
+            "surface-container-high": "#e7e8e9",
+            "on-secondary-fixed-variant": "#92002a",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#f0f1f2",
+            "tertiary-fixed": "#ffddb8",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e1e3e4",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-low": "#f3f4f5",
+            "primary-fixed": "#e2dfff",
+            "surface-bright": "#f8f9fa"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "headline-md": [
+              "Plus Jakarta Sans"
+            ],
+            "body-sm": [
+              "Inter"
+            ],
+            "headline-sm": [
+              "Plus Jakarta Sans"
+            ],
+            "label-sm": [
+              "Inter"
+            ],
+            "label-md": [
+              "Inter"
+            ],
+            "title-lg": [
+              "Plus Jakarta Sans"
+            ],
+            "title-md": [
+              "Inter"
+            ],
+            "label-lg": [
+              "Inter"
+            ],
+            "body-md": [
+              "Inter"
+            ],
+            "body-lg": [
+              "Inter"
+            ],
+            "headline-lg-mobile": [
+              "Plus Jakarta Sans"
+            ]
+          },
+          "fontSize": {
+            "headline-lg": [
+              "32px",
+              {
+                "lineHeight": "40px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ],
+            "headline-md": [
+              "22px",
+              {
+                "lineHeight": "28px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "600"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "18px",
+              {
+                "lineHeight": "24px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.03em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "title-lg": [
+              "16px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "600"
+              }
+            ],
+            "title-md": [
+              "15px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "18px",
+                "fontWeight": "500"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg-mobile": [
+              "26px",
+              {
+                "lineHeight": "32px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "700"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col justify-between antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<main class="flex-1 flex flex-col items-center justify-center px-margin py-space-xl w-full max-w-md mx-auto">
+<div class="w-56 h-56 mb-space-lg flex items-center justify-center animate-float-slow">
+<img class="w-full h-full object-contain rounded-xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcip1CMgI9KwzzQ792IAmd6NuXvDv3iGSGkSyok0fMU_lmp_bEBewRtEdJcMTYPThVjDzSRCJtnRi2nA7OogJyHjAKL3gh-5SzUXPVX3s7FlotOgBRspS7h_2DIkpcx7NtaKpcy776aA6RNOWJH_lGMNUQUY7ijqH6ORCgGkttP0HrM69ZduWutF7_UmUHT4yb5CCzeD5Ix37M0odl9mGcHFXuEPmp7YsPvzBA0qqD"/>
+</div>
+<div class="text-center space-y-space-sm mb-space-lg">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">
+        Organizando seus pensamentos...
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs mx-auto">
+        A IA está agrupando suas notas em subcategorias e definindo prioridades
+      </p>
+</div>
+<div class="w-full mb-space-lg">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Processamento inteligente</span>
+<span class="font-label-md text-label-md text-primary">72%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-700 ease-out" style="width: 72%;"></div>
+</div>
+</div>
+<section class="w-full bg-surface-container-lowest border border-outline-variant/40 rounded-xl p-space-md space-y-space-md shadow-sm">
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface">
+          Analisando 5 pensamentos
+        </span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-primary-fixed/60 flex items-center justify-center shrink-0">
+<div class="w-4 h-4 border-2 border-primary-container border-t-transparent rounded-full animate-spin"></div>
+</div>
+<span class="font-title-md text-title-md text-on-surface">
+          Criando subcategorias: Trabalho, Pessoal, Ideias
+        </span>
+</div>
+<div class="flex items-center gap-3 opacity-60">
+<div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface-variant">
+          Definindo prioridades (Alta, Média, Baixa)
+        </span>
+</div>
+</section>
+</main>
+<footer class="w-full max-w-md mx-auto px-margin pb-space-xl pt-space-sm flex justify-center">
+<button class="font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container active:scale-95 px-6 py-3 rounded-xl transition-all duration-200" type="button">
+      Cancelar
+    </button>
+</footer>
+</body></html>

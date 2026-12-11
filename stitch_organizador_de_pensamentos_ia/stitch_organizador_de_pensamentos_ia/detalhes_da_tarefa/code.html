@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Detalhes da Tarefa — Mente Serena</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#3525cd",
+            "tertiary-container": "#885500",
+            "on-secondary-fixed": "#40000d",
+            "on-primary-fixed": "#0f0069",
+            "on-surface": "#191c1d",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-container": "#4f46e5",
+            "on-secondary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#ffd4a4",
+            "surface-dim": "#d9dadb",
+            "on-error": "#ffffff",
+            "background": "#f8f9fa",
+            "on-surface-variant": "#464555",
+            "tertiary-fixed-dim": "#ffb95f",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdadb",
+            "surface-container": "#edeeef",
+            "secondary-container": "#dc2c4f",
+            "primary-fixed-dim": "#c3c0ff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#dad7ff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline": "#777587",
+            "tertiary": "#684000",
+            "surface-variant": "#e1e3e4",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1d",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#b90538",
+            "surface-container-high": "#e7e8e9",
+            "on-secondary-fixed-variant": "#92002a",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#f0f1f2",
+            "tertiary-fixed": "#ffddb8",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e1e3e4",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-low": "#f3f4f5",
+            "primary-fixed": "#e2dfff",
+            "surface-bright": "#f8f9fa"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Clean Top Bar -->
+<header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm px-margin py-3 flex items-center justify-between">
+<button aria-label="Voltar" class="w-10 h-10 -ml-2 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container active:scale-95 transition-all duration-200" data-icon="arrow_back" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Detalhes da Tarefa</h1>
+<button aria-label="Mais opções" class="w-10 h-10 -mr-2 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container active:scale-95 transition-all duration-200" data-icon="more_vert" type="button">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-margin pt-2 pb-28 space-y-6">
+<!-- Editable Task Title & Metadata Card -->
+<section class="bg-surface-container-lowest rounded-xl p-4 border border-outline-variant/40 shadow-sm space-y-4">
+<!-- Editable Title -->
+<div>
+<label class="sr-only" for="task-title">Título da tarefa</label>
+<textarea class="w-full bg-transparent border-0 p-0 font-headline-lg-mobile text-headline-lg-mobile text-on-surface focus:ring-0 resize-none leading-snug" id="task-title" rows="2">Enviar relatório trimestral para a Ana</textarea>
+</div>
+<!-- Category & Priority Row -->
+<div class="space-y-3 pt-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[15px]" data-icon="work">work</span>
+            Trabalho
+          </span>
+</div>
+<!-- Interactive Priority Selector -->
+<div aria-label="Prioridade da tarefa" class="flex items-center gap-2" role="radiogroup">
+<span class="font-label-md text-label-md text-on-surface-variant mr-1">Prioridade:</span>
+<button class="priority-pill px-3 py-1 rounded-full font-label-md text-label-md bg-secondary-fixed text-secondary ring-1 ring-secondary/30 transition-all duration-200" data-priority="alta" type="button">
+            Alta
+          </button>
+<button class="priority-pill px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-tertiary-fixed/60 hover:text-tertiary transition-all duration-200" data-priority="media" type="button">
+            Média
+          </button>
+<button class="priority-pill px-3 py-1 rounded-full font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container transition-all duration-200" data-priority="baixa" type="button">
+            Baixa
+          </button>
+</div>
+</div>
+<!-- Due Date Row -->
+<div class="pt-3 border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2.5 text-on-surface">
+<span class="w-8 h-8 rounded-lg bg-surface-container-low flex items-center justify-center text-primary" data-icon="calendar_today">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+</span>
+<div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Prazo</p>
+<p class="font-title-md text-title-md text-on-surface">Sexta-feira, 18:00</p>
+</div>
+</div>
+<button class="font-label-md text-label-md text-primary hover:underline px-2 py-1 rounded-lg hover:bg-primary-fixed/40 transition-colors" type="button">
+          Alterar
+        </button>
+</div>
+</section>
+<!-- Subtasks Section -->
+<section class="space-y-3">
+<div class="flex items-center justify-between">
+<h2 class="font-title-lg text-title-lg text-on-surface" id="subtask-counter">Subtarefas (1/3)</h2>
+<span class="font-label-md text-label-md text-on-surface-variant" id="subtask-percent">33%</span>
+</div>
+<!-- Progress Bar -->
+<div class="w-full h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full transition-all duration-300" id="subtask-progress" style="width: 33.33%;"></div>
+</div>
+<!-- Subtasks List -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/40 divide-y divide-outline-variant/30 overflow-hidden" id="subtasks-list">
+<!-- Subtask 1 (Checked) -->
+<label class="subtask-item flex items-start gap-3 p-3.5 cursor-pointer hover:bg-surface-container-low/50 transition-colors">
+<input checked="" class="subtask-checkbox mt-0.5 w-5 h-5 rounded-md border-outline-variant text-primary-container focus:ring-primary-container/30 cursor-pointer" type="checkbox"/>
+<span class="subtask-text font-body-md text-body-md text-on-surface-variant line-through">Coletar métricas de vendas do Q3</span>
+</label>
+<!-- Subtask 2 -->
+<label class="subtask-item flex items-start gap-3 p-3.5 cursor-pointer hover:bg-surface-container-low/50 transition-colors">
+<input class="subtask-checkbox mt-0.5 w-5 h-5 rounded-md border-outline-variant text-primary-container focus:ring-primary-container/30 cursor-pointer" type="checkbox"/>
+<span class="subtask-text font-body-md text-body-md text-on-surface">Atualizar gráficos no slide principal</span>
+</label>
+<!-- Subtask 3 -->
+<label class="subtask-item flex items-start gap-3 p-3.5 cursor-pointer hover:bg-surface-container-low/50 transition-colors">
+<input class="subtask-checkbox mt-0.5 w-5 h-5 rounded-md border-outline-variant text-primary-container focus:ring-primary-container/30 cursor-pointer" type="checkbox"/>
+<span class="subtask-text font-body-md text-body-md text-on-surface">Enviar e-mail com resumo executivo</span>
+</label>
+</div>
+<!-- Add Subtask Button -->
+<button class="w-full py-2.5 px-3 rounded-xl border border-dashed border-outline-variant text-primary font-label-lg text-label-lg flex items-center justify-center gap-1.5 hover:bg-primary-fixed/30 active:scale-[0.99] transition-all duration-200" id="add-subtask-btn" type="button">
+        + Adicionar subtarefa
+      </button>
+</section>
+<!-- Original Note (Inbox) -->
+<section class="space-y-2.5">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]" data-icon="inbox">inbox</span>
+<h2 class="font-title-md text-title-md text-on-surface-variant">Nota original (Inbox)</h2>
+</div>
+<div class="bg-surface-container-low rounded-xl p-4 border-l-4 border-primary-fixed-dim">
+<p class="font-body-md text-body-md text-on-surface-variant italic">
+          "Enviar relatório trimestral para a Ana até sexta"
+        </p>
+</div>
+</section>
+</main>
+<!-- Bottom Action Button -->
+<div class="fixed bottom-0 left-0 right-0 z-30 bg-surface/95 backdrop-blur-sm px-margin py-4">
+<div class="max-w-md mx-auto">
+<button class="w-full py-3.5 px-5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2" id="complete-task-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+<span>Concluir Tarefa</span>
+</button>
+</div>
+</div>
+<script>
+    // Priority selector
+    const priorityPills = document.querySelectorAll('.priority-pill');
+    const priorityStyles = {
+      alta: 'bg-secondary-fixed text-secondary ring-1 ring-secondary/30',
+      media: 'bg-tertiary-fixed text-tertiary ring-1 ring-tertiary/30',
+      baixa: 'bg-surface-container-high text-on-surface ring-1 ring-outline-variant'
+    };
+    const inactiveStyle = 'bg-surface-container-low text-on-surface-variant';
+
+    priorityPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        const selected = pill.dataset.priority;
+        priorityPills.forEach(p => {
+          p.className = `priority-pill px-3 py-1 rounded-full font-label-md text-label-md transition-all duration-200 ${
+            p.dataset.priority === selected ? priorityStyles[selected] : inactiveStyle
+          }`;
+        });
+      });
+    });
+
+    // Subtasks progress & toggle
+    const subtasksList = document.getElementById('subtasks-list');
+    const counterEl = document.getElementById('subtask-counter');
+    const percentEl = document.getElementById('subtask-percent');
+    const progressEl = document.getElementById('subtask-progress');
+
+    function updateSubtaskProgress() {
+      const checkboxes = subtasksList.querySelectorAll('.subtask-checkbox');
+      const total = checkboxes.length;
+      const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+      const pct = total === 0 ? 0 : Math.round((checked / total) * 100);
+
+      counterEl.textContent = `Subtarefas (${checked}/${total})`;
+      percentEl.textContent = `${pct}%`;
+      progressEl.style.width = `${pct}%`;
+    }
+
+    subtasksList.addEventListener('change', (e) => {
+      if (e.target.classList.contains('subtask-checkbox')) {
+        const textSpan = e.target.closest('.subtask-item').querySelector('.subtask-text');
+        if (e.target.checked) {
+          textSpan.classList.add('line-through', 'text-on-surface-variant');
+          textSpan.classList.remove('text-on-surface');
+        } else {
+          textSpan.classList.remove('line-through', 'text-on-surface-variant');
+          textSpan.classList.add('text-on-surface');
+        }
+        updateSubtaskProgress();
+      }
+    });
+
+    // Add subtask
+    const addSubtaskBtn = document.getElementById('add-subtask-btn');
+    addSubtaskBtn.addEventListener('click', () => {
+      const newLabel = document.createElement('label');
+      newLabel.className = 'subtask-item flex items-start gap-3 p-3.5 cursor-pointer hover:bg-surface-container-low/50 transition-colors';
+      newLabel.innerHTML = `
+        <input type="checkbox" class="subtask-checkbox mt-0.5 w-5 h-5 rounded-md border-outline-variant text-primary-container focus:ring-primary-container/30 cursor-pointer">
+        <span class="subtask-text font-body-md text-body-md text-on-surface">Revisar formatação final</span>
+      `;
+      subtasksList.appendChild(newLabel);
+      updateSubtaskProgress();
+    });
+
+    // Complete task button feedback
+    const completeBtn = document.getElementById('complete-task-btn');
+    completeBtn.addEventListener('click', () => {
+      completeBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[20px]">done_all</span>
+        <span>Tarefa Concluída</span>
+      `;
+      completeBtn.classList.remove('bg-primary', 'hover:bg-primary-container');
+      completeBtn.classList.add('bg-primary-container', 'opacity-90');
+    });
+  </script>
+</body></html>

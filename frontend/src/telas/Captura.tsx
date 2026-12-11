@@ -1,25 +1,11 @@
-import { useEffect, useState, type FormEvent } from 'react'
-import {
-  Actions,
-  ActionsButton,
-  ActionsGroup,
-  ActionsLabel,
-  BlockTitle,
-  Fab,
-  List,
-  ListInput,
-  ListItem,
-  Navbar,
-  Page,
-  Preloader,
-  Tabbar,
-  TabbarLink,
-  Toast,
-} from 'konsta/react'
+import { useEffect, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { Actions, ActionsButton, ActionsGroup, ActionsLabel, Page, Preloader, Toast } from 'konsta/react'
 import { ErroDaApi } from '../api/cliente'
 import { apagarIdeia, guardarIdeia, listarIdeias, type Ideia } from '../api/ideias'
 import type { Usuario } from '../api/sessao'
 import { listarSugestoes, organizarIdeias } from '../api/sugestoes'
+import { AguardandoAssistente } from '../componentes/AguardandoAssistente'
+import { BarraDeNavegacao } from '../componentes/BarraDeNavegacao'
 import { Icone } from '../componentes/Icone'
 
 /** UC02 – Capturar uma ideia (docs/casos-de-uso/uc02-capturar-ideia.md). */
@@ -38,6 +24,8 @@ function haQuantoTempo(dataIso: string): string {
 function mensagemDe(falha: unknown): string {
   return falha instanceof ErroDaApi ? falha.message : 'Algo deu errado. Tente de novo.'
 }
+
+const quantasIdeias = (total: number) => (total === 1 ? '1 ideia solta' : `${total} ideias soltas`)
 
 type Props = {
   usuario: Usuario
@@ -73,8 +61,8 @@ export function Captura({ usuario, aoSair, aoRevisar }: Props) {
     return () => clearTimeout(temporizador)
   }, [aviso])
 
-  async function guardar(evento: FormEvent) {
-    evento.preventDefault()
+  async function guardar(evento?: FormEvent) {
+    evento?.preventDefault()
     const limpo = texto.trim()
     if (!limpo || guardando) return
 
@@ -88,6 +76,14 @@ export function Captura({ usuario, aoSair, aoRevisar }: Props) {
       setAviso(`Não foi possível guardar. ${mensagemDe(falha)}`)
     } finally {
       setGuardando(false)
+    }
+  }
+
+  // Enter guarda; Shift+Enter quebra a linha, para ideias mais longas.
+  function aoTeclar(evento: KeyboardEvent<HTMLTextAreaElement>) {
+    if (evento.key === 'Enter' && !evento.shiftKey && !evento.nativeEvent.isComposing) {
+      evento.preventDefault()
+      guardar()
     }
   }
 
@@ -115,117 +111,155 @@ export function Captura({ usuario, aoSair, aoRevisar }: Props) {
     }
   }
 
+  // O assistente recebe no máximo 10 ideias por vez (UC03).
+  if (organizando) {
+    return <AguardandoAssistente quantidade={Math.min(ideias.length, 10)} />
+  }
+
   return (
-    <Page>
-      <Navbar
-        title="Rascunho"
-        right={
+    <Page className="!bg-fundo">
+      <header className="sticky top-0 z-20 bg-fundo">
+        <div className="mx-auto flex max-w-md items-center justify-between px-5 py-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primaria-suave text-primaria-forte">
+              <Icone nome="stylus_note" />
+            </span>
+            <div>
+              <h1 className="titulo text-[22px] leading-7 font-bold text-texto">Rascunho</h1>
+              {ideias.length > 0 && (
+                <p className="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-primaria-suave px-2.5 py-0.5 text-xs font-semibold text-primaria-forte">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primaria" />
+                  {quantasIdeias(ideias.length)}
+                </p>
+              )}
+            </div>
+          </div>
           <button
             type="button"
             aria-label="Perfil"
-            className="flex h-12 w-12 items-center justify-center"
+            className="flex h-12 w-12 items-center justify-center rounded-xl text-texto-suave transition-colors hover:bg-recuo"
             onClick={() => setPerfilAberto(true)}
           >
             <Icone nome="account_circle" />
           </button>
-        }
-      />
+        </div>
+      </header>
 
-      <form onSubmit={guardar}>
-        <List className="!my-4">
-          <ListInput
-            label="Nova ideia"
-            floatingLabel
-            type="text"
+      <main className={`mx-auto max-w-md space-y-6 px-5 pt-2 ${ideias.length > 0 ? 'pb-44' : 'pb-28'}`}>
+        <form
+          onSubmit={guardar}
+          aria-label="Capturar uma ideia"
+          className="rounded-2xl border border-borda/50 bg-cartao p-4 shadow-suave transition-colors focus-within:border-primaria"
+        >
+          <label htmlFor="nova-ideia" className="sr-only">
+            Nova ideia
+          </label>
+          <textarea
+            id="nova-ideia"
+            rows={2}
             placeholder="No que você está pensando?"
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
-            info={guardando ? 'Guardando…' : 'Enter guarda e limpa o campo'}
-            autoFocus
+            onKeyDown={aoTeclar}
             readOnly={guardando}
-            clearButton={texto.length > 0 && !guardando}
-            onClear={() => setTexto('')}
+            autoFocus
+            className="w-full resize-none border-0 bg-transparent p-0 text-base text-texto placeholder:text-texto-apoio focus:outline-none"
           />
-        </List>
-      </form>
-
-      {paraRevisar > 0 && (
-        <button
-          type="button"
-          onClick={aoRevisar}
-          className="mx-4 mb-3 flex w-[calc(100%-2rem)] items-center gap-3 rounded-xl bg-rascunho-tertiary-container p-4 text-left text-rascunho-on-tertiary-container"
-        >
-          <Icone nome="help" />
-          <span className="flex-1">
-            <span className="block font-medium">
-              {paraRevisar === 1 ? '1 sugestão para revisar' : `${paraRevisar} sugestões para revisar`}
+          <div className="mt-3 flex items-center justify-between gap-3 border-t border-recuo-forte pt-3">
+            <span className="text-xs font-medium text-texto-suave">
+              {guardando ? 'Guardando…' : 'Enter guarda a ideia'}
             </span>
-            <span className="block text-sm">Nada muda nas suas listas sem o seu OK</span>
-          </span>
-        </button>
-      )}
+            <button
+              type="submit"
+              disabled={!texto.trim() || guardando}
+              className="inline-flex h-12 shrink-0 items-center gap-1.5 rounded-xl bg-primaria px-4 text-sm font-medium text-white transition-all hover:bg-primaria-forte active:scale-95 disabled:opacity-50"
+            >
+              <Icone nome="add" className="h-[18px] w-[18px]" />
+              Salvar
+            </button>
+          </div>
+        </form>
+
+        {paraRevisar > 0 && (
+          <button
+            type="button"
+            onClick={aoRevisar}
+            className="flex w-full items-center gap-3 rounded-2xl border border-primaria/30 bg-cartao p-4 text-left shadow-suave transition-colors hover:border-primaria"
+          >
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primaria-suave text-primaria-forte">
+              <Icone nome="wand_stars" />
+            </span>
+            <span className="flex-1">
+              <span className="block text-[15px] font-semibold text-texto">
+                {paraRevisar === 1 ? '1 sugestão para revisar' : `${paraRevisar} sugestões para revisar`}
+              </span>
+              <span className="block text-sm text-texto-suave">Nada muda nas suas listas sem o seu OK</span>
+            </span>
+          </button>
+        )}
+
+        <section aria-labelledby="titulo-ideias" className="space-y-3">
+          <div className="flex items-center justify-between px-1">
+            <h2 id="titulo-ideias" className="text-sm font-medium text-texto-suave">
+              Ideias soltas
+            </h2>
+            {ideias.length > 0 && <span className="text-xs text-texto-apoio">Mais recentes primeiro</span>}
+          </div>
+
+          {carregando ? (
+            <div className="flex justify-center py-8">
+              <Preloader />
+            </div>
+          ) : ideias.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-borda bg-cartao/60 px-6 py-10 text-center">
+              <p className="titulo text-lg font-semibold text-texto">Cabeça leve</p>
+              <p className="mt-1 text-sm text-texto-suave">Nada por aqui ainda. Escreva a primeira ideia acima.</p>
+            </div>
+          ) : (
+            <ul className="space-y-2.5">
+              {ideias.map((ideia) => (
+                <li
+                  key={ideia.id}
+                  className="flex items-start justify-between gap-2 rounded-2xl border border-borda/40 bg-cartao py-2 pr-2 pl-4"
+                >
+                  <div className="flex-1 space-y-1.5 py-2">
+                    <p className="text-[15px] leading-snug font-semibold text-texto">{ideia.texto}</p>
+                    <p className="flex items-center gap-1.5 text-[13px] text-texto-apoio">
+                      <Icone nome="schedule" className="h-3.5 w-3.5" />
+                      {haQuantoTempo(ideia.criada_em)}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Apagar "${ideia.texto}"`}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-texto-apoio transition-colors hover:bg-erro-suave/60 hover:text-erro"
+                    onClick={() => apagar(ideia)}
+                  >
+                    <Icone nome="delete" className="h-5 w-5" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </main>
 
       {ideias.length > 0 && (
-        <div className="mx-4 flex items-center gap-3 rounded-xl bg-md-light-primary-container p-4 text-md-light-on-primary-container">
-          <Icone nome="wand_stars" />
-          <div>
-            <p className="font-medium">
-              {ideias.length === 1 ? '1 ideia solta' : `${ideias.length} ideias soltas`}
-            </p>
-            <p className="text-sm">O assistente pode sugerir como organizar</p>
+        <div className="pointer-events-none fixed bottom-20 left-0 z-20 w-full px-5 pb-[env(safe-area-inset-bottom)]">
+          <div className="mx-auto max-w-md">
+            <button
+              type="button"
+              onClick={organizar}
+              className="pointer-events-auto flex h-14 w-full items-center justify-center gap-2 rounded-xl bg-primaria px-5 text-[15px] font-semibold text-white shadow-destaque transition-all hover:bg-primaria-forte active:scale-[0.98]"
+            >
+              <Icone nome="wand_stars" className="h-5 w-5" />
+              Organizar com o assistente
+            </button>
           </div>
         </div>
       )}
 
-      <BlockTitle>Recentes</BlockTitle>
-      {carregando ? (
-        <div className="flex justify-center py-8">
-          <Preloader />
-        </div>
-      ) : ideias.length === 0 ? (
-        <p className="mx-4 mt-4 text-md-light-on-surface-variant">
-          Nada por aqui ainda. Escreva a primeira ideia acima.
-        </p>
-      ) : (
-        <List className="!mb-40">
-          {ideias.map((ideia) => (
-            <ListItem
-              key={ideia.id}
-              media={<Icone nome="lightbulb" className="text-md-light-on-surface-variant" />}
-              title={ideia.texto}
-              footer={haQuantoTempo(ideia.criada_em)}
-              after={
-                <button
-                  type="button"
-                  aria-label={`Apagar "${ideia.texto}"`}
-                  className="flex h-12 w-12 items-center justify-center text-md-light-on-surface-variant"
-                  onClick={() => apagar(ideia)}
-                >
-                  <Icone nome="delete" className="h-5 w-5" />
-                </button>
-              }
-            />
-          ))}
-        </List>
-      )}
-
-      {ideias.length > 0 && (
-        <Fab
-          className="fixed right-4 bottom-24 z-20"
-          icon={organizando ? <Preloader className="h-6 w-6" /> : <Icone nome="wand_stars" />}
-          text={organizando ? 'Organizando…' : 'Organizar'}
-          textPosition="after"
-          onClick={organizar}
-          aria-busy={organizando}
-        />
-      )}
-
-      <Tabbar labels icons className="fixed bottom-0 left-0">
-        <TabbarLink active icon={<Icone nome="edit_note-fill" />} label="Capturar" />
-        <TabbarLink icon={<Icone nome="today" />} label="Hoje" />
-        <TabbarLink icon={<Icone nome="date_range" />} label="Semana" />
-        <TabbarLink icon={<Icone nome="menu_book" />} label="Caderno" />
-      </Tabbar>
+      <BarraDeNavegacao ativa="Capturar" />
 
       <Actions opened={perfilAberto} onBackdropClick={() => setPerfilAberto(false)}>
         <ActionsGroup>

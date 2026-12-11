@@ -2,7 +2,7 @@
 
 Este documento registra as decisões visuais do app e de onde cada uma veio. Assim como no [escopo](escopo.md), o que tem fonte aparece com a referência entre colchetes, e o que é escolha de design está dito como escolha.
 
-> Situação: aprovado. Base visual em Material 3, implementada com Konsta UI.
+> Situação: em revisão. Base visual nova, vinda do design gerado no Stitch (seção 3), com os princípios do Material 3 e os casos de uso valendo acima do visual.
 
 ---
 
@@ -14,6 +14,8 @@ Em vez de inventar cores, botões e ícones do zero, o Rascunho usa o **Material
 - **Pensado para celular.** Os componentes (barra de navegação inferior, botão flutuante, chips, interruptores) nasceram para telas de toque.
 - **Componentes e ícones prontos e documentados**, o que evita botões "esquisitos" feitos à mão.
 - **Tema escuro gerado pelo mesmo algoritmo**, sem precisar escolher outras cores.
+
+Com a troca de visual da seção 3, as cores deixaram de vir do algoritmo do M3, mas os princípios abaixo continuam valendo.
 
 ## 2. Princípios que guiam as telas
 
@@ -45,105 +47,119 @@ O Rascunho segue os 48 px do Material em tudo que é tocável.
 - **Psicologia das cores** ("azul acalma", "vermelho dá urgência"). A principal revisão sobre o tema diz que a área ainda é incipiente e que faltam estudos antes de recomendar aplicações práticas [D8][D9]. Então a cor do Rascunho foi escolhida por gosto e coerência, não por um suposto efeito no humor.
 - **Regra 60-30-10.** É uma regra prática que vem da decoração de interiores, sem origem documentada nem estudo que a teste em interfaces [D10]. O M3 já define onde cada cor entra, então ela não é necessária.
 
-## 3. Cor semente
+## 3. Origem do visual atual
 
-**`#6B5FD3`**, um violeta suave. É uma escolha de design: ela vem da direção "pastel" aprovada como ponto de partida, e não de estudo.
+O primeiro visual usava a paleta gerada pelo Material 3 a partir da cor semente `#6B5FD3`. Em 11/12/2026, o visual foi trocado por uma base gerada no **Stitch**, uma ferramenta de design do Google, a partir de uma descrição do app. É uma escolha de gosto, não de estudo.
 
-A paleta foi gerada com a biblioteca oficial do Google, `material-color-utilities`, usando a variante *Tonal Spot*, que é a padrão do M3 [D11].
+Do Stitch, foram aproveitados:
+
+- fundo cinza bem claro com cartões brancos de borda fina e sombra leve;
+- uma única cor de destaque, índigo, para as ações principais;
+- títulos em Plus Jakarta Sans e texto em Inter;
+- campo de captura em cartão com botão "Salvar" visível;
+- botão de organizar em largura total, perto do polegar;
+- tela de espera enquanto o assistente trabalha.
+
+Ficou de fora o que contraria os casos de uso:
+
+| No Stitch | Por que ficou de fora |
+|---|---|
+| Organizar leva direto a um painel pronto | O assistente só sugere; tudo passa pela revisão (UC03, UC04) |
+| Categorias Trabalho / Pessoal / Ideias criadas pela IA | Os tipos são fixos: tarefa, projeto, hábito e algum dia (UC03) |
+| Prioridade única Alta / Média / Baixa | Importância e urgência são separadas (UC03, UC05) |
+| Abas Inbox / Organizado / Ajustes | As abas são Capturar, Hoje, Semana e Caderno (seção 8) |
+| Barra com porcentagem e etapas na espera | A API faz um pedido só e não sabe o progresso; a barra não finge porcentagem |
+| Botão de microfone e editar ideia solta | Não estão no escopo nem no UC02 |
+| Ilustração gerada | Licença de uso não confirmada para um repositório público |
+| Cores coral e âmbar nas prioridades | A cor já identifica o tipo do item; importância e urgência aparecem só como texto |
 
 ## 4. Tokens de cor
 
-### Tema claro
+Definidos em `frontend/src/index.css`. Os valores vêm do Stitch, exceto os marcados como ajustados.
 
-| Papel | Cor | Uso |
+| Token | Cor | Uso |
 |---|---|---|
-| `primary` | `#5D5791` | Botão principal, item ativo, barras de progresso |
-| `onPrimary` | `#FFFFFF` | Texto sobre `primary` |
-| `primaryContainer` | `#E4DFFF` | Destaques suaves (cartão do assistente, botão Organizar) |
-| `onPrimaryContainer` | `#454077` | Texto sobre `primaryContainer` |
-| `secondaryContainer` | `#E4DFF9` | Indicador da navegação, botão tonal, chip selecionado |
-| `onSecondaryContainer` | `#474459` | Texto sobre `secondaryContainer` |
-| `tertiaryContainer` | `#FFD8E8` | Tipo "projeto" |
-| `onTertiaryContainer` | `#613B4E` | Texto sobre `tertiaryContainer` |
-| `errorContainer` | `#FFDAD6` | Aviso "preciso de você" |
-| `onErrorContainer` | `#93000A` | Texto sobre `errorContainer` |
-| `surface` | `#FCF8FF` | Fundo do app |
-| `onSurface` | `#1C1B20` | Texto principal |
-| `onSurfaceVariant` | `#47464F` | Texto secundário e ícones |
-| `surfaceContainer` | `#F1ECF4` | Barra de navegação, cartões |
-| `surfaceContainerHighest` | `#E5E1E9` | Campo de texto, trilho das barras |
-| `outline` | `#787680` | Bordas de botões e interruptores |
-| `outlineVariant` | `#C9C5D0` | Divisórias e bordas de chips |
+| `fundo` | `#F8F9FA` | Fundo do app |
+| `cartao` | `#FFFFFF` | Cartões, campos, barra de navegação |
+| `recuo` | `#F3F4F5` | Áreas rebaixadas, como "Você anotou" |
+| `borda` | `#C7C4D8` | Borda decorativa de cartões |
+| `borda-campo` | `#8A8899` (ajustado) | Borda de campos de formulário |
+| `texto` | `#191C1D` | Texto principal |
+| `texto-suave` | `#464555` | Texto secundário, rótulos, ícones |
+| `texto-apoio` | `#6A687A` (ajustado) | Horários, dicas, texto de exemplo nos campos |
+| `primaria` | `#4F46E5` | Botão principal, aba ativa, progresso |
+| `primaria-forte` | `#3525CD` | Texto sobre `primaria-suave`, botão pressionado |
+| `primaria-suave` | `#E2DFFF` | Etiquetas, botão secundário, aba ativa |
+| `atencao` / `atencao-suave` | `#92002A` / `#FFDADB` | Cartão "preciso de você" |
+| `erro` / `erro-suave` | `#93000A` / `#FFDAD6` | Mensagens de erro |
 
-### Tema escuro
-
-| Papel | Cor |
-|---|---|
-| `primary` / `onPrimary` | `#C6BFFF` / `#2E295F` |
-| `primaryContainer` / `onPrimaryContainer` | `#454077` / `#E4DFFF` |
-| `secondaryContainer` / `onSecondaryContainer` | `#474459` / `#E4DFF9` |
-| `tertiaryContainer` / `onTertiaryContainer` | `#613B4E` / `#FFD8E8` |
-| `errorContainer` / `onErrorContainer` | `#93000A` / `#FFDAD6` |
-| `surface` / `onSurface` | `#131318` / `#E5E1E9` |
-| `onSurfaceVariant` | `#C9C5D0` |
-| `surfaceContainer` | `#201F25` |
-| `surfaceContainerHighest` | `#35343A` |
-| `outline` / `outlineVariant` | `#928F99` / `#47464F` |
+O Stitch usava `#777587` para horários e texto de exemplo, e esse tom dá 4,49:1 no cartão branco e 4,26:1 no fundo, abaixo dos 4,5:1 [D4]. Ele foi escurecido para `#6A687A`. A borda de campo foi escolhida para passar dos 3:1 exigidos para componentes [D4]; a borda decorativa dos cartões não precisa, porque o cartão não é um controle.
 
 ### Cores por tipo de item
 
-Os tipos de item ganharam cores próprias. Elas foram geradas pelo recurso de cores personalizadas do M3, que puxa cada cor levemente para o tom da cor semente para que combinem entre si [D11].
+Os tons vêm da paleta do Stitch, menos o verde do hábito, derivado do verde de "concluído" citado no guia de estilo dele. O nome do tipo sempre aparece junto da cor.
 
-| Tipo | Contêiner claro / texto | Contêiner escuro / texto |
+| Tipo | Fundo / texto | Contraste |
 |---|---|---|
-| Tarefa | `#DEE0FF` / `#00115A` | `#1837B5` / `#DEE0FF` |
-| Projeto | `tertiaryContainer` | `tertiaryContainer` |
-| Hábito | `#64FCBF` / `#002114` | `#005138` / `#64FCBF` |
-| Algum dia | `#FFDCC5` / `#301400` | `#703800` / `#FFDCC5` |
+| Tarefa | `#E2DFFF` / `#3323CC` | 7,20:1 |
+| Projeto | `#FFDDB8` / `#653E00` | 7,26:1 |
+| Hábito | `#D1FAE5` / `#065F46` | 6,78:1 |
+| Algum dia | `#EDEEEF` / `#464555` | 8,06:1 |
 
 ### Contraste medido
 
-Os valores foram calculados com a fórmula da WCAG.
+Calculado com a fórmula da WCAG e conferido no navegador, nas cores que o app realmente aplica.
 
-| Par | Claro | Escuro |
-|---|---|---|
-| `primary` / `onPrimary` | 6,49:1 | 7,69:1 |
-| `primaryContainer` / `onPrimaryContainer` | 7,23:1 | 7,23:1 |
-| `surface` / `onSurface` | 16,31:1 | 14,35:1 |
-| `surface` / `onSurfaceVariant` | 8,87:1 | 10,92:1 |
-| `surface` / `outline` | 4,26:1 | 5,83:1 |
-| Contêineres dos tipos / texto | ≥ 13,2:1 | ≥ 7,2:1 |
+| Par | Contraste |
+|---|---|
+| `texto` sobre `fundo` / `cartao` | 16,26:1 / 17,14:1 |
+| `texto-suave` sobre `cartao` / `fundo` | 9,36:1 / 8,88:1 |
+| `texto-apoio` sobre `cartao` / `fundo` / `recuo` | 5,42:1 / 5,14:1 / 4,92:1 |
+| Branco sobre `primaria` | 6,29:1 |
+| `primaria-forte` sobre `primaria-suave` | 7,07:1 |
+| `atencao` sobre `atencao-suave` | 7,23:1 |
+| `erro` sobre `erro-suave` | 7,24:1 |
+| `borda-campo` sobre `cartao` / `recuo` | 3,46:1 / 3,15:1 |
 
-Todos os pares de texto passam dos 4,5:1. A borda (`outline`) passa dos 3:1 exigidos para componentes [D4].
+As abas ainda não implementadas aparecem desativadas, com opacidade reduzida. Componentes desativados não entram na exigência de contraste da WCAG [D4].
+
+O tema escuro ainda não foi definido para a base nova.
 
 ## 5. Tipografia
 
-**Roboto**, a fonte padrão do M3, com a escala de tipos do próprio sistema [D12]:
+Fontes servidas pelo próprio app, pelos pacotes do Fontsource, ambas com licença OFL 1.1 [D22][D23].
 
-| Estilo | Uso no app |
+| Fonte | Uso |
 |---|---|
-| Title Large (22 px) | Títulos de tela |
-| Body Large (16 px) | Itens de lista, texto da ideia |
-| Body Medium (14 px) | Textos de apoio |
-| Label Large (14 px, peso 500) | Botões e chips |
-| Label Medium (12 px, peso 500) | Rótulos de seção, navegação |
+| Plus Jakarta Sans, peso 600 e 700 | Títulos de tela (22 a 32 px) e destaques, como a próxima ação |
+| Inter, peso 400, 500 e 600 | Todo o resto: texto (14 a 16 px), rótulos (12 a 14 px), botões |
+
+O tema Material do Konsta aplica a Roboto no app todo pela variável `--font-material`; ela foi apontada para a Inter.
 
 ## 6. Ícones
 
-**Material Symbols**, no estilo *Rounded*, que combina com o tom suave da paleta [D13]. O item ativo da navegação usa o ícone preenchido; os demais usam o contorno.
+**Material Symbols**, no estilo *Rounded*, que combina com o tom suave da paleta [D13]. O item ativo da navegação usa o ícone preenchido; os demais usam o contorno. O símbolo do app é o ícone `stylus_note`.
 
-## 7. Componentes por tela
+## 7. Componentes
 
-| Tela | Componentes do M3 |
+Componentes próprios, em `frontend/src/componentes/`, montados com Tailwind sobre os tokens da seção 4:
+
+| Componente | O que faz |
 |---|---|
-| Captura | Campo de texto preenchido, botão flutuante estendido ("Organizar"), lista, barra de navegação |
-| Revisar | Indicador de progresso, chips, botões de texto, contorno e preenchido, cartão de erro para "preciso de você" |
-| Hoje | Lista com marcadores, chips de filtro para hábitos |
-| Semana | Botão tonal, cartões com progresso |
-| Foco | Tema escuro, botões segmentados para o ritmo (Pomodoro, Flowtime, livre), indicador circular, botões contorno e preenchido |
-| Pausa | Fundo em `primaryContainer`, para diferenciar da tela de foco |
-| Anotações (segunda fase) | Chip do item ligado, cartões com contorno, botão flutuante para nova anotação |
-| Notificações | Lista com interruptores |
+| `Botao` | Três variantes: principal, suave e texto. Sempre com 48 px de altura |
+| `Campo`, `CampoDeTexto`, `CampoDeEscolha` | Rótulo sempre visível em cima, ajuda e erro ligados ao campo para leitores de tela |
+| `ChipDoTipo` | Etiqueta com nome e cor do tipo de item |
+| `BarraDeNavegacao` | As quatro abas da seção 8 |
+| `AguardandoAssistente` | Tela de espera do UC03, com barra sem porcentagem que fica parada para quem pediu menos movimento ao sistema |
+
+Do Konsta UI continuam a folha que sobe de baixo (editor de sugestão), o menu do perfil, os avisos e o indicador de carregamento.
+
+| Tela | Como ficou |
+|---|---|
+| Entrar / Criar conta | Cartão branco com os campos e o botão principal |
+| Captura | Cartão de captura com "Salvar", cartão de sugestões pendentes, lista de ideias em cartões, botão "Organizar com o assistente" fixo acima das abas |
+| Revisar | Contador "x de N" e barra de progresso, "Você anotou", cartão da sugestão com chip do tipo, ações Aceitar, Editar, "Não, obrigado" e Descartar; cartão "Preciso de você" com campo de resposta |
+| Editar sugestão | Folha com o tipo em quatro botões, campos lado a lado para importância, urgência, quando e minutos |
 
 ## 8. Navegação
 
@@ -212,3 +228,5 @@ A tela de captura (`frontend/src/telas/Captura.tsx`) foi montada com componentes
 - D19. React. Componentes do React DOM: eventos de custom elements. https://react.dev/reference/react-dom/components. Exemplos: https://frontendmasters.com/blog/react-19-and-web-component-examples/
 - D20. Konsta UI. Colors. https://konstaui.com/react/colors
 - D21. Konsta UI. Release notes. https://konstaui.com/release-notes
+- D22. Fontsource. Inter (pacote `@fontsource/inter`, licença OFL-1.1). https://fontsource.org/fonts/inter
+- D23. Fontsource. Plus Jakarta Sans (pacote `@fontsource/plus-jakarta-sans`, licença OFL-1.1). https://fontsource.org/fonts/plus-jakarta-sans

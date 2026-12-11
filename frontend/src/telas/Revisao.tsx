@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Block, Button, List, ListInput, Navbar, Page, Preloader, Progressbar, Toast } from 'konsta/react'
+import { Page, Preloader, Toast } from 'konsta/react'
 import { ErroDaApi, type ErrosPorCampo } from '../api/cliente'
 import { apagarIdeia } from '../api/ideias'
 import {
   NOMES_DAS_IMPORTANCIAS,
   NOMES_DOS_PERIODOS,
-  NOMES_DOS_TIPOS,
   aceitarSugestao,
   listarSugestoes,
   recusarSugestao,
@@ -13,18 +12,13 @@ import {
   type CamposDaSugestao,
   type Sugestao,
 } from '../api/sugestoes'
+import { Botao } from '../componentes/Botao'
+import { CampoDeTexto } from '../componentes/Campo'
+import { ChipDoTipo } from '../componentes/ChipDoTipo'
 import { EditorDeSugestao } from '../componentes/EditorDeSugestao'
-import { Icone } from '../componentes/Icone'
+import { Icone, type NomeDoIcone } from '../componentes/Icone'
 
 /** UC04 – Revisar as sugestões (docs/casos-de-uso/uc04-revisar-sugestoes.md). */
-
-// Cor do chip de cada tipo, a mesma da seção 4 do docs/design.md.
-const CORES_DOS_TIPOS = {
-  tarefa: 'bg-tipo-tarefa text-tipo-on-tarefa',
-  projeto: 'bg-rascunho-tertiary-container text-rascunho-on-tertiary-container',
-  habito: 'bg-tipo-habito text-tipo-on-habito',
-  algum_dia: 'bg-tipo-algum-dia text-tipo-on-algum-dia',
-} as const
 
 function mensagemDe(falha: unknown): string {
   return falha instanceof ErroDaApi ? falha.message : 'Algo deu errado. Tente de novo.'
@@ -98,121 +92,144 @@ export function Revisao({ aoFechar }: Props) {
   }
 
   return (
-    <Page>
-      <Navbar
-        title="Revisar"
-        left={
-          <button
-            type="button"
-            aria-label="Fechar a revisão"
-            className="flex h-12 w-12 items-center justify-center"
-            onClick={aoFechar}
-          >
-            <Icone nome="close" />
-          </button>
-        }
-        right={total > 0 && atual ? <span className="px-4 text-sm">{`${revisadas + 1} de ${total}`}</span> : null}
-      />
-      {total > 0 && <Progressbar className="w-full" progress={revisadas / total} />}
-
-      {carregando ? (
-        <div className="flex justify-center py-16">
-          <Preloader />
-        </div>
-      ) : !atual ? (
-        <Block className="text-center">
-          <p className="text-xl">Tudo revisado</p>
-          <p className="mt-2 text-md-light-on-surface-variant">
-            O que você aceitou já está nas suas listas.
-          </p>
-          <Button large rounded className="mt-6" onClick={aoFechar}>
-            Voltar para a captura
-          </Button>
-        </Block>
-      ) : (
-        <Block>
-          <p className="text-xs text-md-light-on-surface-variant">Você anotou</p>
-          <p className="mt-1 mb-4 italic">“{atual.ideia.texto}”</p>
-          {atual.ideia.resposta && (
-            <p className="-mt-2 mb-4 text-sm text-md-light-on-surface-variant">
-              Sua resposta: {atual.ideia.resposta}
-            </p>
-          )}
-
-          {atual.resultado === 'sugestao' ? (
-            <CartaoDaSugestao sugestao={atual} />
-          ) : (
-            <div className="rounded-2xl bg-rascunho-error-container p-4 text-rascunho-on-error-container">
-              <p className="mb-2 flex items-center gap-2 text-sm font-medium">
-                <Icone nome="help" className="h-5 w-5" />
-                Preciso de você
-              </p>
-              <p>{atual.pergunta}</p>
-            </div>
-          )}
-
-          {atual.resultado === 'sugestao' ? (
-            <div className="mt-4 flex gap-2">
-              <Button
-                large
-                rounded
-                className="flex-1"
-                disabled={enviando}
-                onClick={() => concluir(() => aceitarSugestao(atual.id))}
-              >
-                Aceitar
-              </Button>
-              <Button large rounded tonal inline className="px-6" onClick={() => setEditando(true)}>
-                Editar
-              </Button>
-            </div>
-          ) : (
-            <form
-              onSubmit={(evento) => {
-                evento.preventDefault()
-                if (resposta.trim()) concluir(() => responderSugestao(atual.id, resposta.trim()))
-              }}
+    <Page className="!bg-fundo">
+      <header className="sticky top-0 z-20 bg-fundo">
+        <div className="mx-auto flex max-w-md items-center justify-between px-3 py-3">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Fechar a revisão"
+              className="flex h-12 w-12 items-center justify-center rounded-xl text-texto-suave transition-colors hover:bg-recuo"
+              onClick={aoFechar}
             >
-              <List className="!mx-0 !my-4" nested>
-                <ListInput
-                  outline
-                  label="Sua resposta"
-                  type="textarea"
-                  inputClassName="!h-20 resize-none"
-                  value={resposta}
-                  onChange={(e) => setResposta(e.target.value)}
-                  className="!mx-0"
-                />
-              </List>
-              <Button large rounded type="submit" disabled={enviando || !resposta.trim()}>
-                Responder
-              </Button>
-            </form>
-          )}
-
-          <div className="mt-2 flex justify-between">
-            {atual.resultado === 'sugestao' ? (
-              <Button clear inline disabled={enviando} onClick={() => concluir(() => recusarSugestao(atual.id))}>
-                Não, obrigado
-              </Button>
-            ) : (
-              <Button clear inline onClick={() => setEditando(true)}>
-                Organizar sozinho
-              </Button>
-            )}
-            <Button
-              clear
-              inline
-              disabled={enviando}
-              className="text-md-light-on-surface-variant"
-              onClick={() => concluir(() => apagarIdeia(atual.ideia.id))}
-            >
-              <Icone nome="delete" className="mr-1 h-5 w-5" />
-              Descartar
-            </Button>
+              <Icone nome="close" />
+            </button>
+            <h1 className="titulo text-[22px] leading-7 font-bold text-texto">Revisar</h1>
           </div>
-        </Block>
-      )}
+          {total > 0 && atual && (
+            <span className="mr-2 rounded-full bg-primaria-suave px-3 py-1 text-xs font-semibold text-primaria-forte">
+              {`${revisadas + 1} de ${total}`}
+            </span>
+          )}
+        </div>
+        {total > 0 && (
+          <div className="mx-auto max-w-md px-5 pb-2">
+            <div
+              className="h-2 w-full overflow-hidden rounded-full bg-recuo-forte"
+              role="progressbar"
+              aria-label="Sugestões revisadas"
+              aria-valuemin={0}
+              aria-valuemax={total}
+              aria-valuenow={revisadas}
+            >
+              <div
+                className="h-full rounded-full bg-primaria transition-all duration-500"
+                style={{ width: `${(revisadas / total) * 100}%` }}
+              />
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main className="mx-auto max-w-md px-5 pt-3 pb-10">
+        {carregando ? (
+          <div className="flex justify-center py-16">
+            <Preloader />
+          </div>
+        ) : !atual ? (
+          <div className="py-12 text-center">
+            <span className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-tipo-habito text-tipo-on-habito">
+              <Icone nome="check_circle" className="h-8 w-8" />
+            </span>
+            <p className="titulo text-[26px] leading-8 font-bold text-texto">Tudo revisado</p>
+            <p className="mt-2 text-texto-suave">O que você aceitou já está nas suas listas.</p>
+            <Botao className="mt-8 w-full" onClick={aoFechar}>
+              Voltar para a captura
+            </Botao>
+          </div>
+        ) : (
+          <>
+            <section className="mb-4 rounded-2xl bg-recuo px-4 py-3">
+              <p className="text-xs font-medium text-texto-suave">Você anotou</p>
+              <p className="mt-1 text-[15px] text-texto italic">“{atual.ideia.texto}”</p>
+              {atual.ideia.resposta && (
+                <p className="mt-2 text-sm text-texto-suave">Sua resposta: {atual.ideia.resposta}</p>
+              )}
+            </section>
+
+            {atual.resultado === 'sugestao' ? (
+              <>
+                <CartaoDaSugestao sugestao={atual} />
+                <div className="mt-4 flex gap-2">
+                  <Botao
+                    className="flex-1"
+                    disabled={enviando}
+                    onClick={() => concluir(() => aceitarSugestao(atual.id))}
+                  >
+                    <Icone nome="check" className="h-5 w-5" />
+                    Aceitar
+                  </Botao>
+                  <Botao variante="suave" onClick={() => setEditando(true)}>
+                    <Icone nome="edit" className="h-5 w-5" />
+                    Editar
+                  </Botao>
+                </div>
+              </>
+            ) : (
+              <form
+                onSubmit={(evento) => {
+                  evento.preventDefault()
+                  if (resposta.trim()) concluir(() => responderSugestao(atual.id, resposta.trim()))
+                }}
+              >
+                <div className="rounded-2xl border border-atencao/20 bg-atencao-suave p-4 text-atencao">
+                  <p className="mb-2 flex items-center gap-2 text-sm font-semibold">
+                    <Icone nome="help" className="h-5 w-5" />
+                    Preciso de você
+                  </p>
+                  <p className="text-[15px]">{atual.pergunta}</p>
+                </div>
+                <div className="mt-4">
+                  <CampoDeTexto
+                    rotulo="Sua resposta"
+                    rows={3}
+                    value={resposta}
+                    onChange={(e) => setResposta(e.target.value)}
+                  />
+                </div>
+                <Botao type="submit" className="mt-4 w-full" disabled={enviando || !resposta.trim()}>
+                  Responder
+                </Botao>
+              </form>
+            )}
+
+            <div className="mt-2 flex justify-between">
+              {atual.resultado === 'sugestao' ? (
+                <Botao
+                  variante="texto"
+                  disabled={enviando}
+                  onClick={() => concluir(() => recusarSugestao(atual.id))}
+                >
+                  Não, obrigado
+                </Botao>
+              ) : (
+                <Botao variante="texto" className="!text-primaria-forte" onClick={() => setEditando(true)}>
+                  Organizar sozinho
+                </Botao>
+              )}
+              <Botao
+                variante="texto"
+                disabled={enviando}
+                className="hover:!bg-erro-suave/60 hover:!text-erro"
+                onClick={() => concluir(() => apagarIdeia(atual.ideia.id))}
+              >
+                <Icone nome="delete" className="h-5 w-5" />
+                Descartar
+              </Botao>
+            </div>
+          </>
+        )}
+      </main>
 
       {atual && (
         <EditorDeSugestao
@@ -236,77 +253,69 @@ export function Revisao({ aoFechar }: Props) {
   )
 }
 
+function Detalhe({ icone, children }: { icone?: NomeDoIcone; children: string }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full border border-borda px-2.5 py-1 text-xs font-medium text-texto-suave">
+      {icone && <Icone nome={icone} className="h-4 w-4" />}
+      {children}
+    </span>
+  )
+}
+
 function CartaoDaSugestao({ sugestao }: { sugestao: Sugestao }) {
   // Importância, urgência, período e duração só valem para tarefas e
   // projetos; hábitos e "algum dia" não usam esses campos ao serem aceitos.
   const temPrazo = sugestao.tipo === 'tarefa' || sugestao.tipo === 'projeto'
-  const detalhes = [
-    sugestao.importancia && NOMES_DAS_IMPORTANCIAS[sugestao.importancia],
-    sugestao.urgencia === 'urgente' ? 'Urgente' : sugestao.urgencia && 'Pode esperar',
-  ].filter(Boolean)
 
   return (
-    <div className="rounded-2xl bg-md-light-surface-2 p-4">
-      <p className="mb-3 flex items-center gap-2 text-xs text-md-light-on-primary-container">
-        <Icone nome="wand_stars" className="h-4 w-4" />O assistente sugere
-      </p>
-      {sugestao.tipo && (
-        <span className={`inline-block rounded-lg px-3 py-1 text-xs font-medium ${CORES_DOS_TIPOS[sugestao.tipo]}`}>
-          {NOMES_DOS_TIPOS[sugestao.tipo]}
-        </span>
-      )}
+    <section className="rounded-2xl border border-primaria/20 bg-cartao p-4 shadow-suave">
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <p className="flex items-center gap-1.5 text-xs font-medium text-primaria-forte">
+          <Icone nome="wand_stars" className="h-4 w-4" />O assistente sugere
+        </p>
+        {sugestao.tipo && <ChipDoTipo tipo={sugestao.tipo} />}
+      </div>
 
       {sugestao.tipo !== 'algum_dia' && (
         <>
-          <p className="mt-3 text-xs text-md-light-on-surface-variant">
+          <p className="text-xs font-medium text-texto-suave">
             {sugestao.tipo === 'habito' ? 'O que repetir' : 'Próxima ação'}
           </p>
-          <p className="mt-0.5 text-base">{sugestao.proxima_acao}</p>
+          <p className="titulo mt-0.5 text-lg leading-6 font-semibold text-texto">{sugestao.proxima_acao}</p>
         </>
       )}
 
       {sugestao.subtarefas.length > 0 && (
         <>
-          <p className="mt-3 text-xs text-md-light-on-surface-variant">Etapas</p>
-          <ul className="mt-0.5 text-sm leading-relaxed">
-            {sugestao.subtarefas.map((etapa) => (
-              <li key={etapa}>{etapa}</li>
+          <p className="mt-4 text-xs font-medium text-texto-suave">Etapas</p>
+          <ol className="mt-1 space-y-1 text-sm text-texto">
+            {sugestao.subtarefas.map((etapa, posicao) => (
+              <li key={etapa} className="flex gap-2">
+                <span className="w-4 shrink-0 text-texto-apoio">{posicao + 1}.</span>
+                {etapa}
+              </li>
             ))}
-          </ul>
+          </ol>
         </>
       )}
 
-      {temPrazo && (detalhes.length > 0 || sugestao.periodo || sugestao.duracao_minutos) && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {detalhes.map((texto) => (
-            <span
-              key={texto}
-              className="rounded-lg border border-md-light-outline px-2.5 py-1 text-xs text-md-light-on-surface-variant"
-            >
-              {texto}
-            </span>
-          ))}
-          {sugestao.periodo && (
-            <span className="flex items-center gap-1 rounded-lg border border-md-light-outline px-2.5 py-1 text-xs text-md-light-on-surface-variant">
-              <Icone nome="calendar_today" className="h-4 w-4" />
-              {NOMES_DOS_PERIODOS[sugestao.periodo]}
-            </span>
+      {temPrazo && (sugestao.importancia || sugestao.urgencia || sugestao.periodo || sugestao.duracao_minutos) && (
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {sugestao.importancia && (
+            <Detalhe>{NOMES_DAS_IMPORTANCIAS[sugestao.importancia]}</Detalhe>
           )}
-          {sugestao.duracao_minutos && (
-            <span className="flex items-center gap-1 rounded-lg border border-md-light-outline px-2.5 py-1 text-xs text-md-light-on-surface-variant">
-              <Icone nome="schedule" className="h-4 w-4" />
-              {sugestao.duracao_minutos} min
-            </span>
-          )}
+          {sugestao.urgencia && <Detalhe>{sugestao.urgencia === 'urgente' ? 'Urgente' : 'Pode esperar'}</Detalhe>}
+          {sugestao.periodo && <Detalhe icone="calendar_today">{NOMES_DOS_PERIODOS[sugestao.periodo]}</Detalhe>}
+          {sugestao.duracao_minutos && <Detalhe icone="schedule">{`${sugestao.duracao_minutos} min`}</Detalhe>}
         </div>
       )}
 
       {sugestao.motivo && (
-        <>
-          <p className="mt-3 text-xs text-md-light-on-surface-variant">Por que importa</p>
-          <p className="mt-0.5 text-sm">{sugestao.motivo}</p>
-        </>
+        <div className="mt-4 border-t border-recuo-forte pt-3">
+          <p className="text-xs font-medium text-texto-suave">Por que importa</p>
+          <p className="mt-0.5 text-sm text-texto">{sugestao.motivo}</p>
+        </div>
       )}
-    </div>
+    </section>
   )
 }

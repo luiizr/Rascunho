@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Painel Organizado — Mente Serena</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#3525cd",
+            "tertiary-container": "#885500",
+            "on-secondary-fixed": "#40000d",
+            "on-primary-fixed": "#0f0069",
+            "on-surface": "#191c1d",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-container": "#4f46e5",
+            "on-secondary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#ffd4a4",
+            "surface-dim": "#d9dadb",
+            "on-error": "#ffffff",
+            "background": "#f8f9fa",
+            "on-surface-variant": "#464555",
+            "tertiary-fixed-dim": "#ffb95f",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdadb",
+            "surface-container": "#edeeef",
+            "secondary-container": "#dc2c4f",
+            "primary-fixed-dim": "#c3c0ff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#dad7ff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline": "#777587",
+            "tertiary": "#684000",
+            "surface-variant": "#e1e3e4",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1d",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#b90538",
+            "surface-container-high": "#e7e8e9",
+            "on-secondary-fixed-variant": "#92002a",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#f0f1f2",
+            "tertiary-fixed": "#ffddb8",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e1e3e4",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-low": "#f3f4f5",
+            "primary-fixed": "#e2dfff",
+            "surface-bright": "#f8f9fa"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .task-checkbox:checked + .task-content .task-title {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-inverse-surface flex justify-between items-center w-full px-5 py-3">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">spa</span>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface">
+        Painel Organizado
+      </h1>
+</div>
+<button aria-label="Filtrar e ordenar" class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[22px]">tune</span>
+</button>
+</header>
+<main class="max-w-md mx-auto px-5 pt-2 space-y-6">
+<!-- Horizontal Scrollable Category Filter Chips -->
+<section aria-label="Filtros de categoria">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-primary text-on-primary transition-all duration-200 active:scale-95" data-filter="todas" type="button">
+          Todas (5)
+        </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container transition-all duration-200 active:scale-95" data-filter="trabalho" type="button">
+          Trabalho (2)
+        </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container transition-all duration-200 active:scale-95" data-filter="pessoal" type="button">
+          Pessoal (2)
+        </button>
+<button class="filter-chip shrink-0 px-4 py-2 rounded-full text-label-md font-label-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant/60 hover:bg-surface-container transition-all duration-200 active:scale-95" data-filter="ideias" type="button">
+          Ideias (1)
+        </button>
+</div>
+</section>
+<!-- Section: Trabalho -->
+<section class="task-section space-y-3" data-category="trabalho">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Trabalho</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">2 tarefas</span>
+</div>
+<div class="space-y-2.5">
+<!-- Task 1 -->
+<label class="flex items-start gap-3.5 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm cursor-pointer hover:border-primary/40 transition-all duration-200 active:scale-[0.99]">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border-outline-variant text-primary focus:ring-primary/30 cursor-pointer shrink-0" type="checkbox"/>
+<div class="task-content flex-1 min-w-0">
+<p class="task-title text-title-md font-title-md text-on-surface transition-opacity duration-200">
+              Enviar relatório trimestral para a Ana
+            </p>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-secondary-fixed text-secondary">
+                Alta
+              </span>
+<span class="inline-flex items-center gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">calendar_today</span>
+                Sexta-feira
+              </span>
+</div>
+</div>
+</label>
+<!-- Task 2 -->
+<label class="flex items-start gap-3.5 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm cursor-pointer hover:border-primary/40 transition-all duration-200 active:scale-[0.99]">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border-outline-variant text-primary focus:ring-primary/30 cursor-pointer shrink-0" type="checkbox"/>
+<div class="task-content flex-1 min-w-0">
+<p class="task-title text-title-md font-title-md text-on-surface transition-opacity duration-200">
+              Revisar apresentação do cliente
+            </p>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-tertiary">
+                Média
+              </span>
+<span class="inline-flex items-center gap-1 text-body-sm font-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                Amanhã
+              </span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Section: Pessoal -->
+<section class="task-section space-y-3" data-category="pessoal">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Pessoal</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">2 tarefas</span>
+</div>
+<div class="space-y-2.5">
+<!-- Task 1 -->
+<label class="flex items-start gap-3.5 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm cursor-pointer hover:border-primary/40 transition-all duration-200 active:scale-[0.99]">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border-outline-variant text-primary focus:ring-primary/30 cursor-pointer shrink-0" type="checkbox"/>
+<div class="task-content flex-1 min-w-0">
+<p class="task-title text-title-md font-title-md text-on-surface transition-opacity duration-200">
+              Agendar dentista
+            </p>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-tertiary-fixed text-tertiary">
+                Média
+              </span>
+</div>
+</div>
+</label>
+<!-- Task 2 -->
+<label class="flex items-start gap-3.5 p-4 bg-surface-container-lowest rounded-xl border border-outline-variant/50 shadow-sm cursor-pointer hover:border-primary/40 transition-all duration-200 active:scale-[0.99]">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border-outline-variant text-primary focus:ring-primary/30 cursor-pointer shrink-0" type="checkbox"/>
+<div class="task-content flex-1 min-w-0">
+<p class="task-title text-title-md font-title-md text-on-surface transition-opacity duration-200">
+              Comprar café e filtro de papel
+            </p>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant">
+                Baixa
+              </span>
+</div>
+</div>
+</label>
+</div>
+</section>
+<!-- Section: Ideias -->
+<section class="task-section space-y-3" data-category="ideias">
+<div class="flex items-center justify-between px-1">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Ideias</h2>
+<span class="text-label-md font-label-md text-on-surface-variant">1 tarefa</span>
+</div>
+<div class="space-y-2.5">
+<!-- Task 1 -->
+<label class="flex items-start gap-3.5 p-4 bg-surface-container-lowest rounded-xl border border-primary/20 shadow-sm cursor-pointer hover:border-primary/45 transition-all duration-200 active:scale-[0.99]">
+<input class="task-checkbox mt-0.5 w-5 h-5 rounded-lg border-outline-variant text-primary focus:ring-primary/30 cursor-pointer shrink-0" type="checkbox"/>
+<div class="task-content flex-1 min-w-0">
+<p class="task-title text-title-md font-title-md text-on-surface transition-opacity duration-200">
+              Criar um podcast sobre design calmo
+            </p>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant">
+                Baixa
+              </span>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed text-primary">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                Sugestão IA
+              </span>
+</div>
+</div>
+</label>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav aria-label="Navegação principal" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">inbox</span>
+<span class="text-label-sm font-label-sm mt-0.5">Inbox</span>
+</a>
+<a aria-current="page" class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary text-primary dark:text-on-primary rounded-xl px-4 py-1.5 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-sm font-label-sm mt-0.5">Organizado</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[22px]">settings</span>
+<span class="text-label-sm font-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const taskSections = document.querySelectorAll('.task-section');
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const selected = chip.getAttribute('data-filter');
+
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/60');
+        });
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border', 'border-outline-variant/60');
+        chip.classList.add('bg-primary', 'text-on-primary');
+
+        taskSections.forEach(section => {
+          if (selected === 'todas' || section.getAttribute('data-category') === selected) {
+            section.classList.remove('hidden');
+          } else {
+            section.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

@@ -1,7 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Block, Button, List, ListInput, Navbar, NavbarBackLink, Page, Preloader } from 'konsta/react'
+import { Page, Preloader } from 'konsta/react'
 import { ErroDaApi, type ErrosPorCampo } from '../api/cliente'
 import { criarConta, type Usuario } from '../api/sessao'
+import { Botao } from '../componentes/Botao'
+import { Campo } from '../componentes/Campo'
+import { Icone } from '../componentes/Icone'
 
 /** UC13 – Criar uma conta (docs/casos-de-uso/uc13-criar-conta.md). */
 
@@ -41,53 +44,64 @@ export function CriarConta({ aoCriar, aoVoltar }: Props) {
   const erroDo = (campo: string) => erros[campo]?.join(' ') || undefined
 
   return (
-    <Page>
-      <Navbar title="Criar conta" left={<NavbarBackLink onClick={aoVoltar} text="Voltar" />} />
+    <Page className="!bg-fundo">
+      <header className="mx-auto flex max-w-md items-center gap-2 px-3 py-3">
+        <button
+          type="button"
+          aria-label="Voltar para entrar"
+          className="flex h-12 w-12 items-center justify-center rounded-xl text-texto-suave transition-colors hover:bg-recuo"
+          onClick={aoVoltar}
+        >
+          <Icone nome="arrow_back" />
+        </button>
+        <h1 className="titulo text-[22px] leading-7 font-bold text-texto">Criar conta</h1>
+      </header>
 
-      <form onSubmit={enviar}>
-        <List>
-          <ListInput
-            outline
-            label="Nome"
+      <main className="mx-auto max-w-md px-5 pb-10">
+        <p className="mb-5 text-texto-suave">Leva menos de um minuto. Depois é só começar a anotar.</p>
+
+        <form onSubmit={enviar} className="space-y-4 rounded-2xl border border-borda/50 bg-cartao p-5 shadow-suave">
+          <Campo
+            rotulo="Nome"
             type="text"
             autoComplete="name"
             required
             value={nome}
             onChange={(e) => setNome(e.target.value)}
-            error={erroDo('nome')}
+            erro={erroDo('nome')}
           />
-          <ListInput
-            outline
-            label="E-mail"
+          <Campo
+            rotulo="E-mail"
             type="email"
             autoComplete="email"
             autoCapitalize="none"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            error={erroDo('email')}
+            erro={erroDo('email')}
           />
-          <ListInput
-            outline
-            label="Senha"
+          <Campo
+            rotulo="Senha"
             type="password"
             autoComplete="new-password"
             required
             value={senha}
             onChange={(e) => setSenha(e.target.value)}
-            info="Pelo menos 8 caracteres, sem ser parecida com o nome ou o e-mail"
-            error={erroDo('senha')}
+            ajuda="Pelo menos 8 caracteres, sem ser parecida com o nome ou o e-mail"
+            erro={erroDo('senha')}
           />
-        </List>
 
-        {erroGeral && <Block className="text-sm text-rascunho-on-error-container">{erroGeral}</Block>}
+          {erroGeral && (
+            <p role="alert" className="rounded-xl bg-erro-suave px-4 py-3 text-sm text-erro">
+              {erroGeral}
+            </p>
+          )}
 
-        <Block>
-          <Button large rounded type="submit" disabled={enviando}>
-            {enviando ? <Preloader className="h-5 w-5" /> : 'Criar conta'}
-          </Button>
-        </Block>
-      </form>
+          <Botao type="submit" disabled={enviando} className="w-full">
+            {enviando ? <Preloader className="h-5 w-5 !text-white" /> : 'Criar conta'}
+          </Botao>
+        </form>
+      </main>
     </Page>
   )
 }

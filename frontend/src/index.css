@@ -1,34 +1,92 @@
 @import 'tailwindcss';
-/* Componentes do Konsta UI (tema Material). */
+/* Componentes do Konsta UI: usados para folhas, menus, avisos e carregamento. */
 @import 'konsta/react/theme.css';
-/* Fonte servida pelo próprio app, sem depender do Google Fonts. */
-@import '@fontsource/roboto/400.css';
-@import '@fontsource/roboto/500.css';
+/* Fontes servidas pelo próprio app, sem depender do Google Fonts. */
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/plus-jakarta-sans/600.css';
+@import '@fontsource/plus-jakarta-sans/700.css';
 
 /*
- * Cores do Rascunho (veja docs/design.md).
+ * Tokens visuais do Rascunho (veja docs/design.md, seção 4).
  *
- * O Konsta gera os papéis principais do Material 3 (primary, secondary,
- * surface, outline...) a partir de --color-brand-primary. Os papéis que
- * ele não expõe (tertiary, error e as cores por tipo de item) foram
- * gerados com a mesma cor semente e entram aqui como cores extras.
+ * A base veio do design gerado no Stitch. Os tons de apoio e de borda de
+ * campo foram escurecidos para passar no contraste mínimo da WCAG.
  */
 @theme {
-  --color-brand-primary: #6b5fd3;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  /* O tema Material do Konsta aplica esta fonte (Roboto, por padrão) no app todo. */
+  --font-material: 'Inter', system-ui, sans-serif;
+  --font-titulo: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 
-  --color-rascunho-tertiary-container: #ffd8e8;
-  --color-rascunho-on-tertiary-container: #613b4e;
-  --color-rascunho-error-container: #ffdad6;
-  --color-rascunho-on-error-container: #93000a;
+  /* O Konsta usa esta cor no carregamento, nas folhas e nos menus. */
+  --color-brand-primary: #4f46e5;
 
-  --color-tipo-tarefa: #dee0ff;
-  --color-tipo-on-tarefa: #00115a;
-  --color-tipo-habito: #64fcbf;
-  --color-tipo-on-habito: #002114;
-  --color-tipo-algum-dia: #ffdcc5;
-  --color-tipo-on-algum-dia: #301400;
+  --color-fundo: #f8f9fa;
+  --color-cartao: #ffffff;
+  --color-recuo: #f3f4f5;
+  --color-recuo-forte: #e7e8e9;
+  --color-borda: #c7c4d8;
+  --color-borda-campo: #8a8899;
+
+  --color-texto: #191c1d;
+  --color-texto-suave: #464555;
+  --color-texto-apoio: #6a687a;
+
+  --color-primaria: #4f46e5;
+  --color-primaria-forte: #3525cd;
+  --color-primaria-suave: #e2dfff;
+
+  --color-atencao: #92002a;
+  --color-atencao-suave: #ffdadb;
+  --color-erro: #93000a;
+  --color-erro-suave: #ffdad6;
+
+  /* Um par fundo/texto para cada tipo de item. */
+  --color-tipo-tarefa: #e2dfff;
+  --color-tipo-on-tarefa: #3323cc;
+  --color-tipo-projeto: #ffddb8;
+  --color-tipo-on-projeto: #653e00;
+  --color-tipo-habito: #d1fae5;
+  --color-tipo-on-habito: #065f46;
+  --color-tipo-algum-dia: #edeeef;
+  --color-tipo-on-algum-dia: #464555;
+
+  --shadow-suave: 0 4px 20px rgb(17 24 39 / 0.05);
+  --shadow-destaque: 0 8px 24px rgb(79 70 229 / 0.25);
 }
 
 body {
   margin: 0;
+  background: var(--color-fundo);
+  color: var(--color-texto);
+}
+
+/* Títulos usam a fonte de títulos com o espaçamento justo do Stitch. */
+.titulo {
+  font-family: var(--font-titulo);
+  letter-spacing: -0.015em;
+}
+
+/* Barra que vai e volta enquanto o assistente trabalha, sem fingir porcentagem. */
+.barra-indeterminada {
+  animation: barra-indeterminada 1.4s ease-in-out infinite;
+}
+
+@keyframes barra-indeterminada {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
+/* Quem pediu menos movimento ao sistema vê a barra parada. */
+@media (prefers-reduced-motion: reduce) {
+  .barra-indeterminada {
+    animation: none;
+    transform: none;
+  }
 }

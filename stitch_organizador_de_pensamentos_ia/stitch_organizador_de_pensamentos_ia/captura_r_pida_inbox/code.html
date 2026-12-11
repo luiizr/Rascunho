@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mente Serena — Captura Rápida</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary": "#3525cd",
+            "tertiary-container": "#885500",
+            "on-secondary-fixed": "#40000d",
+            "on-primary-fixed": "#0f0069",
+            "on-surface": "#191c1d",
+            "on-tertiary-fixed": "#2a1700",
+            "primary-container": "#4f46e5",
+            "on-secondary-container": "#fffbff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#ffd4a4",
+            "surface-dim": "#d9dadb",
+            "on-error": "#ffffff",
+            "background": "#f8f9fa",
+            "on-surface-variant": "#464555",
+            "tertiary-fixed-dim": "#ffb95f",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdadb",
+            "surface-container": "#edeeef",
+            "secondary-container": "#dc2c4f",
+            "primary-fixed-dim": "#c3c0ff",
+            "outline-variant": "#c7c4d8",
+            "surface": "#f8f9fa",
+            "on-error-container": "#93000a",
+            "on-primary-container": "#dad7ff",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#2e3132",
+            "on-tertiary-fixed-variant": "#653e00",
+            "outline": "#777587",
+            "tertiary": "#684000",
+            "surface-variant": "#e1e3e4",
+            "secondary-fixed-dim": "#ffb2b7",
+            "on-tertiary": "#ffffff",
+            "on-background": "#191c1d",
+            "on-primary-fixed-variant": "#3323cc",
+            "secondary": "#b90538",
+            "surface-container-high": "#e7e8e9",
+            "on-secondary-fixed-variant": "#92002a",
+            "surface-tint": "#4d44e3",
+            "inverse-on-surface": "#f0f1f2",
+            "tertiary-fixed": "#ffddb8",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#e1e3e4",
+            "inverse-primary": "#c3c0ff",
+            "surface-container-low": "#f3f4f5",
+            "primary-fixed": "#e2dfff",
+            "surface-bright": "#f8f9fa"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "margin": "1.25rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Plus Jakarta Sans"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Plus Jakarta Sans"],
+            "label-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "title-lg": ["Plus Jakarta Sans"],
+            "title-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "headline-lg-mobile": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.03em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "title-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "18px", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["26px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .ambient-shadow {
+      box-shadow: 0 4px 20px rgba(17, 24, 39, 0.05);
+    }
+    .cta-shadow {
+      box-shadow: 0 8px 24px rgba(79, 70, 229, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-36 antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-inverse-surface flex justify-between items-center w-full px-5 py-3">
+<div class="flex items-center gap-3">
+<button aria-label="Mente Serena" class="w-10 h-10 rounded-xl bg-primary-fixed/60 flex items-center justify-center text-primary dark:text-inverse-primary transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+</button>
+<div>
+<h1 class="text-headline-md font-headline-md font-bold tracking-tight text-on-surface dark:text-inverse-on-surface leading-none">Mente Serena</h1>
+<div class="mt-1 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-fixed/70 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm" id="thought-count-badge">5 pensamentos soltos</span>
+</div>
+</div>
+</div>
+<button aria-label="Ajustar visualização" class="w-10 h-10 rounded-xl flex items-center justify-center text-on-surface-variant dark:text-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="max-w-md mx-auto px-5 pt-2 space-y-6">
+<!-- Quick Capture Input Card -->
+<section aria-label="Captura rápida">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/50 p-4 ambient-shadow transition-all duration-200 focus-within:border-primary-container">
+<textarea class="w-full resize-none border-0 bg-transparent p-0 text-body-lg font-body-lg text-on-surface placeholder:text-outline focus:ring-0 focus:outline-none" id="quick-capture-input" placeholder="No que você está pensando agora?" rows="2"></textarea>
+<div class="mt-3 pt-3 border-t border-surface-container flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Captura livre • sem julgamentos</span>
+<div class="flex items-center gap-2">
+<button aria-label="Gravar áudio" class="w-9 h-9 rounded-xl bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-primary flex items-center justify-center transition-all duration-200 active:scale-95" id="mic-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="mic">mic</span>
+</button>
+<button aria-label="Adicionar pensamento" class="h-9 px-3.5 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md inline-flex items-center gap-1.5 hover:bg-primary transition-all duration-200 active:scale-95" id="add-thought-btn" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Salvar</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Unorganized Raw Thoughts List -->
+<section aria-label="Pensamentos soltos" class="space-y-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-label-md text-label-md text-on-surface-variant">Caixa de entrada</h2>
+<span class="font-label-sm text-label-sm text-outline">Recentes</span>
+</div>
+<div class="space-y-2.5" id="thoughts-list">
+<!-- Thought 1 -->
+<article class="thought-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 flex items-start justify-between gap-3 transition-all duration-200 hover:border-outline-variant">
+<div class="space-y-1.5 flex-1">
+<p class="font-title-md text-title-md text-on-surface leading-snug">Enviar relatório trimestral para a Ana até sexta</p>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">há 5 min</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Editar pensamento" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button aria-label="Excluir pensamento" class="delete-btn w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-error-container/50 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</article>
+<!-- Thought 2 -->
+<article class="thought-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 flex items-start justify-between gap-3 transition-all duration-200 hover:border-outline-variant">
+<div class="space-y-1.5 flex-1">
+<p class="font-title-md text-title-md text-on-surface leading-snug">Ideia: criar um podcast sobre design calmo</p>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">há 18 min</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Editar pensamento" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button aria-label="Excluir pensamento" class="delete-btn w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-error-container/50 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</article>
+<!-- Thought 3 -->
+<article class="thought-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 flex items-start justify-between gap-3 transition-all duration-200 hover:border-outline-variant">
+<div class="space-y-1.5 flex-1">
+<p class="font-title-md text-title-md text-on-surface leading-snug">Comprar café e filtro de papel</p>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">há 42 min</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Editar pensamento" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button aria-label="Excluir pensamento" class="delete-btn w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-error-container/50 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</article>
+<!-- Thought 4 -->
+<article class="thought-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 flex items-start justify-between gap-3 transition-all duration-200 hover:border-outline-variant">
+<div class="space-y-1.5 flex-1">
+<p class="font-title-md text-title-md text-on-surface leading-snug">Revisar apresentação do cliente</p>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">há 1 h</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Editar pensamento" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button aria-label="Excluir pensamento" class="delete-btn w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-error-container/50 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</article>
+<!-- Thought 5 -->
+<article class="thought-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 flex items-start justify-between gap-3 transition-all duration-200 hover:border-outline-variant">
+<div class="space-y-1.5 flex-1">
+<p class="font-title-md text-title-md text-on-surface leading-snug">Agendar dentista semana que vem</p>
+<div class="flex items-center gap-1.5 text-outline">
+<span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-body-sm">há 3 h</span>
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0">
+<button aria-label="Editar pensamento" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="edit">edit</span>
+</button>
+<button aria-label="Excluir pensamento" class="delete-btn w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-error-container/50 hover:text-error transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="delete">delete</span>
+</button>
+</div>
+</article>
+</div>
+</section>
+</main>
+<!-- Prominent Bottom-Anchored Primary CTA -->
+<div class="fixed bottom-20 left-0 w-full px-5 z-40 pointer-events-none">
+<div class="max-w-md mx-auto flex justify-center">
+<button class="pointer-events-auto w-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg py-3.5 px-5 rounded-xl cta-shadow flex items-center justify-center gap-2 transition-all duration-200 active:scale-[0.98]" id="organize-ai-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span>Organizar com IA</span>
+</button>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav aria-label="Navegação principal" class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 bg-surface-container-lowest dark:bg-inverse-surface shadow-sm dark:shadow-none">
+<a class="flex flex-col items-center justify-center bg-primary-fixed dark:bg-primary text-primary dark:text-on-primary rounded-xl px-4 py-1.5 transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="inbox" style="font-variation-settings: 'FILL' 1;">inbox</span>
+<span class="font-label-sm text-label-sm mt-0.5">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-sm text-label-sm mt-0.5">Organizado</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1.5 rounded-xl hover:bg-surface-container dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-inverse-on-surface transition-all duration-200 active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined text-[22px]" data-icon="settings">settings</span>
+<span class="font-label-sm text-label-sm mt-0.5">Ajustes</span>
+</a>
+</nav>
+<script>
+    const inputEl = document.getElementById('quick-capture-input');
+    const addBtn = document.getElementById('add-thought-btn');
+    const listEl = document.getElementById('thoughts-list');
+    const badgeEl = document.getElementById('thought-count-badge');
+    const organizeBtn = document.getElementById('organize-ai-btn');
+
+    function updateCount() {
+      const count = listEl.querySelectorAll('.thought-card').length;
+      badgeEl.textContent = count === 1 ? '1 pensamento solto' : `${count} pensamentos soltos`;
+    }
+
+    function createThoughtCard(text) {
+      const article = document.createElement('article');
+      article.className = 'thought-card bg-surface-container-lowest rounded-xl border border-outline-variant/40 p-4 flex items-start justify-between gap-3 transition-all duration-200 hover:border-outline-variant';
+      article.innerHTML = `
+        <div class="space-y-1.5 flex-1">
+          <p class="font-title-md text-title-md text-on-surface leading-snug"></p>
+          <div class="flex items-center gap-1.5 text-outline">
+            <span class="material-symbols-outlined text-[14px]">schedule</span>
+            <span class="font-body-sm text-body-sm">agora mesmo</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" aria-label="Editar pensamento" class="w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-surface-container-low hover:text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[18px]">edit</span>
+          </button>
+          <button type="button" aria-label="Excluir pensamento" class="delete-btn w-8 h-8 rounded-lg flex items-center justify-center text-outline hover:bg-error-container/50 hover:text-error transition-colors">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+          </button>
+        </div>
+      `;
+      article.querySelector('p').textContent = text;
+      return article;
+    }
+
+    addBtn.addEventListener('click', () => {
+      const val = inputEl.value.trim();
+      if (!val) return;
+      const card = createThoughtCard(val);
+      listEl.prepend(card);
+      inputEl.value = '';
+      updateCount();
+    });
+
+    listEl.addEventListener('click', (e) => {
+      const delBtn = e.target.closest('.delete-btn');
+      if (delBtn) {
+        const card = delBtn.closest('.thought-card');
+        if (card) {
+          card.remove();
+          updateCount();
+        }
+      }
+    });
+
+    organizeBtn.addEventListener('click', () => {
+      const originalHTML = organizeBtn.innerHTML;
+      organizeBtn.innerHTML = `<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Organizando pensamentos...</span>`;
+      setTimeout(() => {
+        organizeBtn.innerHTML = originalHTML;
+      }, 1400);
+    });
+  </script>
+</body></html>
