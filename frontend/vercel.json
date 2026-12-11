@@ -2,8 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/api/:path*",
-      "destination": "https://rascunho-api.vercel.app/api/:path*"
+      "source": "/api/:caminho(.*)",
+      "destination": "https://rascunho-api.vercel.app/api/:caminho"
     },
     {
       "source": "/(.*)",
@@ -12,7 +12,7 @@
   ],
   "headers": [
     {
-      "source": "/api/:path*",
+      "source": "/api/:caminho(.*)",
       "headers": [
         { "key": "x-vercel-enable-rewrite-caching", "value": "0" }
       ]
